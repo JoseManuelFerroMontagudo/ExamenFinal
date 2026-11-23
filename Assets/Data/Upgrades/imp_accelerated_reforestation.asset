@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1ee27f60db839e7eb29d0744904b48a, type: 3}
+  m_Name: imp_accelerated_reforestation
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeNodeData
+  upgradeId: imp_accelerated_reforestation
+  title: "Reforestaci\xF3n Acelerada"
+  description: "Semillas tecno-org\xE1nicas brotan en d\xEDas."
+  branch: 1
+  codePointCost: 35
+  devolveRefund: 17
+  canMutatePassively: 1
+  digitalSpreadBonus: 0
+  wordOfMouthBonus: 0
+  riverSpreadBonus: 0
+  ecoRecoveryRateBonus: 0.4
+  infraDismantleRateBonus: 0
+  visibilityIncrease: 0.03
+  ecnAlertMultiplier: 1
+  firewallBypassBonus: 0
+  bonoResistanceBonus: 0
+  biomeAdaptation: 0
+  icon: {fileID: 21300000, guid: 80d93bd8e808ee1ed8801b03d4e5b974, type: 3}
+  requiredUpgradeIds:
+  - imp_soil_bioremediation
+  treePosition: {x: 660, y: -150}

@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1ee27f60db839e7eb29d0744904b48a, type: 3}
+  m_Name: res_quipu_encryption
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeNodeData
+  upgradeId: res_quipu_encryption
+  title: "Encriptaci\xF3n Quipu"
+  description: "Nudos matem\xE1ticos que ning\xFAn amarillismo descifra."
+  branch: 2
+  codePointCost: 25
+  devolveRefund: 0
+  canMutatePassively: 0
+  digitalSpreadBonus: 0
+  wordOfMouthBonus: 0
+  riverSpreadBonus: 0
+  ecoRecoveryRateBonus: 0
+  infraDismantleRateBonus: 0
+  visibilityIncrease: -0.1
+  ecnAlertMultiplier: 1
+  firewallBypassBonus: 0.3
+  bonoResistanceBonus: 0
+  biomeAdaptation: 0
+  icon: {fileID: 21300000, guid: cad08ea89b710804b91055faf918c45e, type: 3}
+  requiredUpgradeIds:
+  - res_mesh_network
+  treePosition: {x: 880, y: -150}

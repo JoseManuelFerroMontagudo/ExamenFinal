@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <!-- リボン2本：逆V字型の帯、上部中央から左右に垂れ下がる -->
+  <path d="M64 12 L44 52 L56 52 L64 28 L72 52 L84 52 Z" fill="white"/>
+  <!-- 円形メダル本体: evenodd で外円＋内リング＋星カットアウト -->
+  <path fill-rule="evenodd" fill="white"
+    d="M64 46 A36 36 0 1 0 64 118 A36 36 0 1 0 64 46 Z
+       M64 54 A28 28 0 1 1 64 110 A28 28 0 1 1 64 54 Z
+       M64 62 L68.5 75 L83 76 L72.5 85.5 L76 100 L64 92 L52 100 L55.5 85.5 L45 76 L59.5 75 Z"/>
+</svg>

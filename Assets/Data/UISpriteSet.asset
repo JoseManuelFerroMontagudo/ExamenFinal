@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3af1686907987d28ebbb4d6e112fff, type: 3}
+  m_Name: UISpriteSet
+  m_EditorClassIdentifier: Assembly-CSharp::UISpriteSet
+  barTrack: {fileID: 21300000, guid: c565fec7c5c40b6ea836225084ea6030, type: 3}
+  barFillBlue: {fileID: 21300000, guid: a4b856c7094b743bb8e903c2b9c70b1a, type: 3}
+  barFillGreen: {fileID: 21300000, guid: 700ade460179480fb87605be9de58df3, type: 3}
+  barFillGold: {fileID: 21300000, guid: 3307e5d74d667ca65ba9f6466f2cb65e, type: 3}
+  barFillRed: {fileID: 21300000, guid: ea4e802a0b2cac069b0c77145f4bed15, type: 3}
+  circleBacking: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  btnPause: {fileID: -6877741806449749688, guid: 88ba55118034a3144ae5077f5469903a, type: 3}
+  btnPlay: {fileID: -2566292617877035144, guid: 88ba55118034a3144ae5077f5469903a, type: 3}
+  btnFast: {fileID: 2093587154277377468, guid: 88ba55118034a3144ae5077f5469903a, type: 3}
+  btnFaster: {fileID: -8694858640825646266, guid: 88ba55118034a3144ae5077f5469903a, type: 3}
+  btnGear: {fileID: 2503730950476921332, guid: 88ba55118034a3144ae5077f5469903a, type: 3}
+  btnRestart: {fileID: 120139123907374205, guid: 88ba55118034a3144ae5077f5469903a, type: 3}
+  hexLocked: {fileID: 2618755156856821856, guid: 488b79313834f8fa1a82956740643835, type: 3}
+  hexAvailable: {fileID: 7789841485354023668, guid: 488b79313834f8fa1a82956740643835, type: 3}
+  hexEvolvedGreen: {fileID: 5515318540555754188, guid: 488b79313834f8fa1a82956740643835, type: 3}
+  hexEvolvedGold: {fileID: -238774490246271257, guid: 488b79313834f8fa1a82956740643835, type: 3}
+  hexHalo: {fileID: 7789841485354023668, guid: 488b79313834f8fa1a82956740643835, type: 3}
+  hexBig: {fileID: 3287670973617453539, guid: 488b79313834f8fa1a82956740643835, type: 3}
+  hexAlert: {fileID: 1352630004437664484, guid: 488b79313834f8fa1a82956740643835, type: 3}
+  windowPanel: {fileID: 21300000, guid: ff6e2fe14402cb0dab872a9f04ab7e32, type: 3}
+  windowHeader: {fileID: 21300000, guid: dd56baaaccec42b9ab61da175f7968f6, type: 3}
+  windowButton: {fileID: 21300000, guid: e5e38ca30f0f3ce39a840ce815e06d8d, type: 3}
+  windowButtonPressed: {fileID: 21300000, guid: bdec285ef0681c38bb36a5421863d65b, type: 3}
+  treeBackground: {fileID: 21300000, guid: b1a05e7910296f21399c9f9a6d9190cf, type: 3}

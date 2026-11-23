@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <!-- 5-point star (achievement) -->
+  <path d="M64 14 L73.4 41.06 L102.04 41.64 L79.22 58.94 L87.51 86.36 L64 70 L40.49 86.36 L48.78 58.94 L25.96 41.64 L54.6 41.06 Z" fill="white"/>
+  <!-- Ribbon banner (first place / award) -->
+  <path d="M30 97 L20 89 L108 89 L98 97 L108 105 L20 105 Z" fill="white"/>
+</svg>

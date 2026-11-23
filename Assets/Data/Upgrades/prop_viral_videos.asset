@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1ee27f60db839e7eb29d0744904b48a, type: 3}
+  m_Name: prop_viral_videos
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeNodeData
+  upgradeId: prop_viral_videos
+  title: Videos Virales Cortos
+  description: "Fragmentos de c\xF3digo en clips de 15 segundos que nadie puede dejar
+    de ver."
+  branch: 0
+  codePointCost: 8
+  devolveRefund: 0
+  canMutatePassively: 0
+  digitalSpreadBonus: 0.25
+  wordOfMouthBonus: 0
+  riverSpreadBonus: 0
+  ecoRecoveryRateBonus: 0
+  infraDismantleRateBonus: 0
+  visibilityIncrease: 0.05
+  ecnAlertMultiplier: 1
+  firewallBypassBonus: 0
+  bonoResistanceBonus: 0
+  biomeAdaptation: 0
+  icon: {fileID: 21300000, guid: d7a7754bedf898e628bc671f996ab336, type: 3}
+  requiredUpgradeIds: []
+  treePosition: {x: 0, y: -0}

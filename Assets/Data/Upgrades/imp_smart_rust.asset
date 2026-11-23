@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1ee27f60db839e7eb29d0744904b48a, type: 3}
+  m_Name: imp_smart_rust
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeNodeData
+  upgradeId: imp_smart_rust
+  title: "\xD3xido Inteligente (Excavadoras)"
+  description: "El \xF3xido elige qu\xE9 pieza corroer primero."
+  branch: 1
+  codePointCost: 30
+  devolveRefund: 15
+  canMutatePassively: 1
+  digitalSpreadBonus: 0
+  wordOfMouthBonus: 0
+  riverSpreadBonus: 0
+  ecoRecoveryRateBonus: 0
+  infraDismantleRateBonus: 0.3
+  visibilityIncrease: 0.05
+  ecnAlertMultiplier: 1
+  firewallBypassBonus: 0
+  bonoResistanceBonus: 0
+  biomeAdaptation: 0
+  icon: {fileID: 21300000, guid: c61291d9d055996a4aa39581b15d5f9d, type: 3}
+  requiredUpgradeIds: []
+  treePosition: {x: 440, y: -150}

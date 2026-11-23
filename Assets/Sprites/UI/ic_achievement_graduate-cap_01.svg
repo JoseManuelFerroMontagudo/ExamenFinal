@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <!-- Mortarboard diamond -->
+  <polygon points="64,22 124,50 64,74 4,50" fill="white"/>
+  <!-- Skull cap dome -->
+  <path d="M26,54 L26,80 Q26,106 64,106 Q102,106 102,80 L102,54 Z" fill="white"/>
+</svg>

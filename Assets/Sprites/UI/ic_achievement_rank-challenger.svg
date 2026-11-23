@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <!-- 六角形バッジ枠 + 稲妻カットアウト (evenodd)
+       外六角形: 中心(64,64) 半径54
+       内六角形: 中心(64,64) 半径38  → 枠厚み16px
+       稲妻: 上向きボルト型、中央配置 -->
+  <path fill-rule="evenodd" fill="white"
+    d="
+      M64 10 L113 37.5 L113 92.5 L64 118 L15 92.5 L15 37.5 Z
+      M64 26 L99 46 L99 86 L64 106 L29 86 L29 46 Z
+      M70 32 L48 68 L62 68 L54 96 L82 56 L67 56 Z
+    "
+  />
+</svg>

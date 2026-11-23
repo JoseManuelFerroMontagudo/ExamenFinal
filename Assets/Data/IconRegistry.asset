@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9cfc1a0630c91fa419fec349fe9a085b, type: 3}
+  m_Name: IconRegistry
+  m_EditorClassIdentifier: Assembly-CSharp::IconRegistry
+  bubbleSpreadSprite: {fileID: 5515318540555754188, guid: 488b79313834f8fa1a82956740643835, type: 3}
+  bubbleMilestoneSprite: {fileID: -238774490246271257, guid: 488b79313834f8fa1a82956740643835, type: 3}
+  bubbleBonoSprite: {fileID: 7789841485354023668, guid: 488b79313834f8fa1a82956740643835, type: 3}
+  bubbleECNPlaneSprite: {fileID: 1352630004437664484, guid: 488b79313834f8fa1a82956740643835, type: 3}
+  mineIcon: {fileID: -9202451311939948653, guid: 488b79313834f8fa1a82956740643835, type: 3}
+  oilIcon: {fileID: 5575162885143790704, guid: 488b79313834f8fa1a82956740643835, type: 3}
+  aiClusterIcon: {fileID: -3653655287792931336, guid: 488b79313834f8fa1a82956740643835, type: 3}
+  airportIcon: {fileID: -3381844441444554235, guid: 488b79313834f8fa1a82956740643835, type: 3}
+  firewallIcon: {fileID: -6941228471316275439, guid: 488b79313834f8fa1a82956740643835, type: 3}

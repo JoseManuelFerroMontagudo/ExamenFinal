@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1ee27f60db839e7eb29d0744904b48a, type: 3}
+  m_Name: imp_ai_cooling_glitch
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeNodeData
+  upgradeId: imp_ai_cooling_glitch
+  title: "Glitch de Refrigeraci\xF3n IA"
+  description: "Los cl\xFAsteres se sobrecalientan 'sin motivo'. Alarma ECN."
+  branch: 1
+  codePointCost: 60
+  devolveRefund: 30
+  canMutatePassively: 1
+  digitalSpreadBonus: 0
+  wordOfMouthBonus: 0
+  riverSpreadBonus: 0
+  ecoRecoveryRateBonus: 0
+  infraDismantleRateBonus: 0.3
+  visibilityIncrease: 0.15
+  ecnAlertMultiplier: 2
+  firewallBypassBonus: 0
+  bonoResistanceBonus: 0
+  biomeAdaptation: 0
+  icon: {fileID: 21300000, guid: 596eab9ba42209d429559869afa977cc, type: 3}
+  requiredUpgradeIds:
+  - imp_halt_shafts_wells
+  treePosition: {x: 440, y: -450}
