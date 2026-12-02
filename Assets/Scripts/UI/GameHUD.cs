@@ -142,7 +142,7 @@ public class GameHUD : MonoBehaviour
     void UpdateEvolveButton()
     {
         if (codePointsText != null)
-            codePointsText.text = $"<size=18>PUNTOS DE CÓDIGO</size>\n<size=42><b>{mgr.codePoints}</b></size>";
+            codePointsText.text = $"<size=15>PUNTOS DE CÓDIGO</size>\n<size=28><b>{mgr.codePoints}</b></size>";
         bool can = mgr.HasAffordableUpgrade();
         if (badge != null)
         {

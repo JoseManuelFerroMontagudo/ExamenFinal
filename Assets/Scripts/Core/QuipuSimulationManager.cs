@@ -18,18 +18,18 @@ public class QuipuSimulationManager : MonoBehaviour
     [SerializeField] List<UpgradeNodeData> upgrades = new List<UpgradeNodeData>();
 
     [Header("Balance")]
-    [SerializeField] float secondsPerDayAt1x = 1f;
-    [SerializeField] int startingCodePoints = 20;
-    [SerializeField] float baseDigitalSpread = 0.5f;
-    [SerializeField] float baseWordOfMouth = 0.5f;
-    [SerializeField] float baseDismantle = 0.08f;
-    [SerializeField] float baseEcnRate = 0.12f;
+    [SerializeField] float secondsPerDayAt1x = 1.2f;
+    [SerializeField] int startingCodePoints = 15;
+    [SerializeField] float baseDigitalSpread = 0.28f;
+    [SerializeField] float baseWordOfMouth = 0.28f;
+    [SerializeField] float baseDismantle = 0.05f;
+    [SerializeField] float baseEcnRate = 0.15f;
     [SerializeField] float earlyAttackAwareness = 40f;
     [SerializeField] float earlyAttackMultiplier = 3f;
-    [SerializeField] float mutationChancePerTick = 0.012f;
+    [SerializeField] float mutationChancePerTick = 0.01f;
     [SerializeField] float mutationBoost = 0.15f;
-    [SerializeField] float neighborJumpBase = 0.14f;
-    [SerializeField] int bonoDurationDays = 14;
+    [SerializeField] float neighborJumpBase = 0.065f;
+    [SerializeField] int bonoDurationDays = 16;
 
     // ---- Estado público ----
     public GameState State { get; private set; } = GameState.WaitingForMeteorDrop;

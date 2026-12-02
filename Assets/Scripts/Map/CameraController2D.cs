@@ -7,17 +7,18 @@ using UnityEngine.InputSystem;
 public class CameraController2D : MonoBehaviour
 {
     [SerializeField] float minSize = 2.5f;
-    [SerializeField] float maxSize = 7.5f;
-    [SerializeField] float zoomStep = 0.6f;
+    [SerializeField] float maxSize = 12f;
+    [SerializeField] float zoomStep = 0.85f;
     [SerializeField] float zoomSmoothing = 10f;
-    [SerializeField] Vector2 boundsMin = new Vector2(-5f, -7.2f);
-    [SerializeField] Vector2 boundsMax = new Vector2(5f, 7.2f);
+    [SerializeField] Vector2 boundsMin = new Vector2(-7f, -12.5f);
+    [SerializeField] Vector2 boundsMax = new Vector2(7f, 9.6f);
 
     Camera cam;
     float targetSize;
     bool panning;
 
     public void SetBounds(Vector2 min, Vector2 max) { boundsMin = min; boundsMax = max; }
+    public void SetZoomLimits(float min, float max) { minSize = min; maxSize = max; }
 
     void Awake()
     {
@@ -55,11 +56,9 @@ public class CameraController2D : MonoBehaviour
 
     void ClampToBounds()
     {
-        float halfH = cam.orthographicSize;
-        float halfW = halfH * cam.aspect;
         Vector3 p = transform.position;
-        p.x = boundsMax.x - boundsMin.x <= halfW * 2f ? (boundsMin.x + boundsMax.x) * 0.5f : Mathf.Clamp(p.x, boundsMin.x + halfW, boundsMax.x - halfW);
-        p.y = boundsMax.y - boundsMin.y <= halfH * 2f ? (boundsMin.y + boundsMax.y) * 0.5f : Mathf.Clamp(p.y, boundsMin.y + halfH, boundsMax.y - halfH);
+        p.x = Mathf.Clamp(p.x, boundsMin.x, boundsMax.x);
+        p.y = Mathf.Clamp(p.y, boundsMin.y, boundsMax.y);
         transform.position = p;
     }
 }

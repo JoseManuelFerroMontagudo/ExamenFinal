@@ -153,10 +153,39 @@ public static class PeruMapSceneBuilder
             var view = go.AddComponent<RegionView>();
             if (datas.TryGetValue(id, out var rd)) view.Initialize(rd);
             else { view.regionId = id; Debug.LogWarning("[QUIPU-0] Sin RegionData para " + id); }
+            var mapIcons = go.AddComponent<RegionMapIcons>();
+            mapIcons.iconRegistry = AssetDatabase.LoadAssetAtPath<IconRegistry>("Assets/Data/IconRegistry.asset");
+            go.AddComponent<RegionSporeField>();
             built++;
         }
 
-        // Cámara
+        // Ajustar escala y posición local del contenedor Regions usando el bounding box combinado de las 25 regiones
+        // para que coincida exactamente con la silueta terrestre de Perú en Peru_Blue_Marble (x: 15..1940, y: 15..2810 sobre 1966x2834).
+        var regionRenderers = regionsRoot.GetComponentsInChildren<SpriteRenderer>();
+        if (regionRenderers.Length > 0)
+        {
+            Bounds combined = regionRenderers[0].bounds;
+            for (int i = 1; i < regionRenderers.Length; i++) combined.Encapsulate(regionRenderers[i].bounds);
+
+            Bounds bgBounds = bgSr.bounds;
+            float targetHeight = bgBounds.size.y * (2795f / 2834f);
+            float scaleFactor = targetHeight / Mathf.Max(0.01f, combined.size.y);
+            regionsRoot.transform.localScale = Vector3.one * scaleFactor;
+
+            // Recalcular bounds tras escalar para centrar exactamente sobre la silueta
+            Bounds scaled = regionRenderers[0].bounds;
+            for (int i = 1; i < regionRenderers.Length; i++) scaled.Encapsulate(regionRenderers[i].bounds);
+
+            float targetCenterU = ((15f + 1940f) * 0.5f) / 1966f;
+            float targetCenterV = 1f - (((15f + 2810f) * 0.5f) / 2834f);
+            Vector3 targetCenter = new Vector3(
+                bgBounds.min.x + bgBounds.size.x * targetCenterU,
+                bgBounds.min.y + bgBounds.size.y * targetCenterV,
+                0f);
+            regionsRoot.transform.localPosition += targetCenter - scaled.center;
+        }
+
+        // Cámara: zoom inicial que encuadra todo el Perú entre TopBar y BottomBar, con margen amplio para arrastrar el sur
         var cam = Camera.main;
         if (cam == null)
         {
@@ -165,13 +194,16 @@ public static class PeruMapSceneBuilder
             cgo.AddComponent<AudioListener>();
         }
         cam.orthographic = true;
-        cam.orthographicSize = 7.5f;
+        cam.orthographicSize = 10.2f;
         cam.clearFlags = CameraClearFlags.SolidColor;
         ColorUtility.TryParseHtmlString("#09131F", out var ocean);
         cam.backgroundColor = ocean;
-        cam.transform.position = new Vector3(0f, 0f, -10f);
+        cam.transform.position = new Vector3(0f, -1.15f, -10f);
         var ctrl = cam.GetComponent<CameraController2D>() ?? cam.gameObject.AddComponent<CameraController2D>();
-        ctrl.SetBounds(-bgSize * 0.5f, bgSize * 0.5f);
+        ctrl.SetZoomLimits(2.5f, 12f);
+        ctrl.SetBounds(
+            new Vector2(-bgSize.x * 0.5f - 2f, -bgSize.y * 0.5f - 5.5f),
+            new Vector2(bgSize.x * 0.5f + 2f, bgSize.y * 0.5f + 2.5f));
         EditorUtility.SetDirty(ctrl);
 
         EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());

@@ -312,7 +312,11 @@ public class EvolutionTreeUI : MonoBehaviour
 
     void OnEvolve()
     {
-        if (selectedId != null && mgr.PurchaseUpgrade(selectedId)) RefreshAll();
+        if (selectedId != null && mgr.PurchaseUpgrade(selectedId))
+        {
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayUpgradeBuy();
+            RefreshAll();
+        }
     }
 
     void OnDevolve()

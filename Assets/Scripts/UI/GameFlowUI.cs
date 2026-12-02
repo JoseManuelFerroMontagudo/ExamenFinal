@@ -5,21 +5,23 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-/// <summary>Banner inicial, popups rápidos, opciones, y pantallas de Victoria/Derrota.</summary>
+/// <summary>Banner inicial, popups rápidos, opciones (audio + volver al menú) y pantallas de Victoria/Derrota con XP.</summary>
 public class GameFlowUI : MonoBehaviour
 {
     public EvolutionTreeUI tree;
+    public MainMenuUI mainMenu;
     public GameObject banner;
     public CanvasGroup popup;
     public Text popupText;
     public GameObject victoryPanel, defeatPanel, optionsPanel;
     public Text victoryStats, defeatStats;
-    public Button victoryAgain, defeatAgain, optionsContinue, optionsRestart, gearButton;
+    public Button victoryAgain, defeatAgain, optionsContinue, optionsRestart, optionsMainMenu, gearButton;
+    public Slider musicSlider, sfxSlider;
 
     QuipuSimulationManager mgr;
     readonly Queue<string> queue = new Queue<string>();
     float popupTimer, popupTotal = 3.6f;
-    bool optionsOpen;
+    bool optionsOpen, runRecorded;
     GameSpeed prevSpeed = GameSpeed.X1;
 
     void Start()
@@ -34,7 +36,19 @@ public class GameFlowUI : MonoBehaviour
         if (defeatAgain) defeatAgain.onClick.AddListener(Restart);
         if (optionsRestart) optionsRestart.onClick.AddListener(Restart);
         if (optionsContinue) optionsContinue.onClick.AddListener(CloseOptions);
+        if (optionsMainMenu) optionsMainMenu.onClick.AddListener(ReturnToMainMenu);
         if (gearButton) gearButton.onClick.AddListener(ToggleOptions);
+
+        if (musicSlider != null)
+        {
+            musicSlider.value = AudioManager.Instance != null ? AudioManager.Instance.MusicVolume : 0.65f;
+            musicSlider.onValueChanged.AddListener(v => { if (AudioManager.Instance != null) AudioManager.Instance.SetMusicVolume(v); });
+        }
+        if (sfxSlider != null)
+        {
+            sfxSlider.value = AudioManager.Instance != null ? AudioManager.Instance.SFXVolume : 0.85f;
+            sfxSlider.onValueChanged.AddListener(v => { if (AudioManager.Instance != null) AudioManager.Instance.SetSFXVolume(v); });
+        }
 
         if (mgr == null) return;
         mgr.OnGameStateChanged += HandleState;
@@ -56,25 +70,40 @@ public class GameFlowUI : MonoBehaviour
     void HandleState(GameState s)
     {
         if (banner) banner.SetActive(s == GameState.WaitingForMeteorDrop);
+        if (s == GameState.WaitingForMeteorDrop) runRecorded = false;
+
         if (s == GameState.Victory || s == GameState.Defeat)
         {
             CloseOptionsSilently();
+            int xpGained = RecordCurrentRun(s == GameState.Victory);
+            if (AudioManager.Instance != null)
+            {
+                if (s == GameState.Victory) AudioManager.Instance.PlayVictory();
+                else AudioManager.Instance.PlayDefeat();
+            }
             var txt = s == GameState.Victory ? victoryStats : defeatStats;
-            if (txt) txt.text = BuildStats();
+            if (txt) txt.text = BuildStats(xpGained);
             if (s == GameState.Victory && victoryPanel) victoryPanel.SetActive(true);
             if (s == GameState.Defeat && defeatPanel) defeatPanel.SetActive(true);
         }
     }
 
-    string BuildStats()
+    int RecordCurrentRun(bool won)
+    {
+        if (runRecorded || mgr == null) return 0;
+        runRecorded = true;
+        int recovered = mgr.RegionStates.Values.Count(r => r.dismantledPercent >= 99.99f);
+        return PlayerProgress.RecordRun(mgr.globalRecoveryPercent, recovered, mgr.DaysElapsed, won);
+    }
+
+    string BuildStats(int xpGained)
     {
         int recovered = mgr.RegionStates.Values.Count(r => r.dismantledPercent >= 99.99f);
         int total = mgr.RegionStates.Count;
         return $"Días transcurridos: <b>{mgr.DaysElapsed}</b>\n" +
                $"Regiones recuperadas: <b>{recovered}/{total}</b>\n" +
-               $"Regiones alcanzadas: <b>{mgr.ReachedCount}/{total}</b>\n" +
-               $"Perú recuperado: <b>{mgr.globalRecoveryPercent:0.0}%</b>\n" +
-               $"Intervención ECN final: <b>{mgr.ecnInterventionPercent:0.0}%</b>";
+               $"Perú recuperado: <b>{mgr.globalRecoveryPercent:0.0}%</b>  ·  ECN: <b>{mgr.ecnInterventionPercent:0.0}%</b>\n" +
+               $"<color=#9CFF6A><b>+{xpGained} XP</b></color>  (Nivel {PlayerProgress.Level} · {PlayerProgress.RankTitle})";
     }
 
     void HandleMutation(string id)
@@ -110,7 +139,11 @@ public class GameFlowUI : MonoBehaviour
     {
         UpdatePopup();
         var kb = Keyboard.current;
-        if (kb != null && kb.escapeKey.wasPressedThisFrame && (tree == null || !tree.IsOpen)) ToggleOptions();
+        if (kb != null && kb.escapeKey.wasPressedThisFrame && (tree == null || !tree.IsOpen))
+        {
+            if (mainMenu == null || mainMenu.menuRoot == null || !mainMenu.menuRoot.activeSelf)
+                ToggleOptions();
+        }
     }
 
     void UpdatePopup()
@@ -127,7 +160,11 @@ public class GameFlowUI : MonoBehaviour
         popup.alpha = Mathf.Clamp01(Mathf.Min(t / 0.25f, popupTimer / 0.6f));
     }
 
-    void ToggleOptions() { if (optionsOpen) CloseOptions(); else OpenOptions(); }
+    void ToggleOptions()
+    {
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayButtonClick();
+        if (optionsOpen) CloseOptions(); else OpenOptions();
+    }
 
     void OpenOptions()
     {
@@ -135,6 +172,8 @@ public class GameFlowUI : MonoBehaviour
         optionsOpen = true;
         prevSpeed = mgr.Speed == GameSpeed.Pause ? GameSpeed.X1 : mgr.Speed;
         mgr.SetSpeed(GameSpeed.Pause);
+        if (musicSlider != null && AudioManager.Instance != null) musicSlider.SetValueWithoutNotify(AudioManager.Instance.MusicVolume);
+        if (sfxSlider != null && AudioManager.Instance != null) sfxSlider.SetValueWithoutNotify(AudioManager.Instance.SFXVolume);
         optionsPanel.SetActive(true);
     }
 
@@ -148,10 +187,21 @@ public class GameFlowUI : MonoBehaviour
 
     void CloseOptionsSilently() { optionsOpen = false; if (optionsPanel) optionsPanel.SetActive(false); }
 
+    void ReturnToMainMenu()
+    {
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayButtonClick();
+        RecordCurrentRun(false);
+        CloseOptionsSilently();
+        RegionView.ClearSelection();
+        if (mgr != null) mgr.ResetGame();
+        if (mainMenu != null) mainMenu.ShowMenu();
+        else SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
     void Restart()
     {
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayButtonClick();
         RegionView.ClearSelection();
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }
-

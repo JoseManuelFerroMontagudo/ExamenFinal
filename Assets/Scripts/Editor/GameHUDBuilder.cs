@@ -12,12 +12,13 @@ using UnityEngine.UI;
 public static class GameHUDBuilder
 {
     const string UiDir = "Assets/Sprites/UI";
+    const string Prinbles = UiDir + "/Prinbles_Asset_UNDER (v 1.1) (9_7_2023)/png@2x";
     const string SetPath = "Assets/Data/UISpriteSet.asset";
 
-    static readonly Color Dark = new Color(0.10f, 0.16f, 0.22f, 0.96f);
-    static readonly Color DarkDeep = new Color(0.05f, 0.09f, 0.14f, 1f);
-    static readonly Color Lime = new Color(0.62f, 1f, 0.35f);
-    static readonly Color Cyan = new Color(0.4f, 0.88f, 1f);
+    static readonly Color Dark = new Color(0.09f, 0.19f, 0.13f, 0.96f);
+    static readonly Color DarkDeep = new Color(0.05f, 0.11f, 0.08f, 0.98f);
+    static readonly Color Lime = new Color(0.58f, 1f, 0.42f);
+    static readonly Color Cyan = new Color(0.28f, 0.90f, 0.56f);
     static readonly Color Zero = new Color(0, 0, 0, 0);
 
     static Sprite Sheet(string file, string prefix, int idx)
@@ -38,8 +39,6 @@ public static class GameHUDBuilder
     {
         const string hex = "Mobile - Plague Inc. - User Interface - Trait Hexagons.png";
         const string hexP = "Mobile - Plague Inc. - User Interface - Trait Hexagons_";
-        const string btn = "bbd58476-52f4-416f-abb5-1143feecbc01-removebg-preview.png";
-        const string btnP = "bbd58476-52f4-416f-abb5-1143feecbc01-removebg-preview_";
 
         var set = AssetDatabase.LoadAssetAtPath<UISpriteSet>(SetPath);
         if (set == null) { set = ScriptableObject.CreateInstance<UISpriteSet>(); AssetDatabase.CreateAsset(set, SetPath); }
@@ -50,13 +49,13 @@ public static class GameHUDBuilder
         set.barFillGold = Single(UiDir + "/Generated/bar_fill_gold.png");
         set.barFillRed = Single(UiDir + "/Generated/bar_fill_red.png");
 
-        set.circleBacking = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Knob.psd");
-        set.btnPlay = Sheet(btn, btnP, 1);
-        set.btnPause = Sheet(btn, btnP, 2);
-        set.btnFast = Sheet(btn, btnP, 8);     // fast-forward
-        set.btnFaster = Sheet(btn, btnP, 6);   // skip-end
-        set.btnGear = Sheet(btn, btnP, 34);
-        set.btnRestart = Sheet(btn, btnP, 22);
+        set.circleBacking = Single(Prinbles + "/Button/Square/Default@2x.png");
+        set.btnPlay = Single(Prinbles + "/Icon/Play@2x.png");
+        set.btnPause = Single(Prinbles + "/Icon/Pause@2x.png");
+        set.btnFast = Single(Prinbles + "/Icon/ArrowRight@2x.png");
+        set.btnFaster = Single(Prinbles + "/Button/Icon/ArrowRight-Bold@2x.png");
+        set.btnGear = Single(Prinbles + "/Icon/Levels@2x.png");
+        set.btnRestart = Single(Prinbles + "/Icon/Replay@2x.png");
 
         set.hexLocked = Sheet(hex, hexP, 9);
         set.hexAvailable = Sheet(hex, hexP, 13);
@@ -66,11 +65,14 @@ public static class GameHUDBuilder
         set.hexBig = Sheet(hex, hexP, 4);
         set.hexAlert = Sheet(hex, hexP, 14);
 
-        set.windowPanel = Single(UiDir + "/Window_Base.png");
-        set.windowHeader = Single(UiDir + "/Window_Header.png");
-        set.windowButton = Single(UiDir + "/Windows_Button.png");
-        set.windowButtonPressed = Single(UiDir + "/Windows_Button_Pressed.png");
+        set.windowPanel = Single(Prinbles + "/Button/Rect/Default@2x.png");
+        set.windowHeader = Single(Prinbles + "/Counter/Plate/Default@2x.png");
+        set.windowButton = Single(Prinbles + "/Button/Rect/Default@2x.png");
+        set.windowButtonPressed = Single(Prinbles + "/Button/Rect/Hover@2x.png");
         set.treeBackground = Single(UiDir + "/Background.jpg");
+        set.mainMenuBg = Single(UiDir + "/—Pngtree—abstract green background for free_2443119.jpg");
+        set.popupNatureIcon = Single(Prinbles + "/Icon/Spark@2x.png");
+        set.popupAlertIcon = Single(Prinbles + "/Icon/Shield@2x.png");
         EditorUtility.SetDirty(set);
         return set;
     }
@@ -107,11 +109,12 @@ public static class GameHUDBuilder
     static Button CircleButton(RectTransform parent, string name, Sprite icon, UISpriteSet S, out Image backing)
     {
         var r = UIKit.NewRect(name, parent);
-        var b = UIKit.AddButton(r, S.circleBacking, new Color(0.8f, 0.86f, 0.92f), false);
+        var b = UIKit.AddButton(r, S.circleBacking, new Color(0.55f, 0.85f, 0.62f), true);
         backing = (Image)b.targetGraphic;
         var ir = UIKit.NewRect("Icon", r);
-        UIKit.Place(ir, Vector2.zero, Vector2.one, new Vector2(2, 2), new Vector2(-2, -2));
-        UIKit.AddImage(ir, icon, Color.white);
+        UIKit.Place(ir, Vector2.zero, Vector2.one, new Vector2(10, 10), new Vector2(-10, -10));
+        var ic = UIKit.AddImage(ir, icon, Color.white);
+        ic.preserveAspect = true;
         return b;
     }
 
@@ -168,6 +171,8 @@ public static class GameHUDBuilder
         var tip = cgo.AddComponent<RegionHoverTooltip>();
         var tree = cgo.AddComponent<EvolutionTreeUI>();
         var flow = cgo.AddComponent<GameFlowUI>();
+        var evPop = cgo.AddComponent<EventPopupUI>();
+        var menu = cgo.AddComponent<MainMenuUI>();
         hud.sprites = S; hud.icons = icons; hud.tree = tree;
 
         var gear = BuildTopBar(root, hud, S);
@@ -175,7 +180,17 @@ public static class GameHUDBuilder
         BuildTooltip(root, tip, S);
         BuildTree(root, tree, S);
         BuildFlow(root, flow, tree, gear, S);
+        BuildEventPopup(root, evPop, S);
+        BuildMainMenu(root, menu, S);
         flow.tree = tree;
+        flow.mainMenu = menu;
+
+        var gm = GameObject.Find("GameManagers");
+        if (gm != null && gm.GetComponent<AudioManager>() == null)
+        {
+            gm.AddComponent<AudioManager>();
+            EditorUtility.SetDirty(gm);
+        }
 
         EnsureEventSystem();
         EditorUtility.SetDirty(cgo);
@@ -248,47 +263,47 @@ public static class GameHUDBuilder
         return gearBtn;
     }
 
-    // ------------------------------------------------------------------ barra inferior
+    // ------------------------------------------------------------------ barra inferior (compacta <= 120px)
     static void BuildBottomBar(RectTransform root, GameHUD hud, UISpriteSet S, IconRegistry icons)
     {
         var bottom = Panel(root, "BottomBar", S, Dark);
-        UIKit.Place(bottom, Vector2.zero, new Vector2(1, 0), Vector2.zero, new Vector2(0, 200));
+        UIKit.Place(bottom, Vector2.zero, new Vector2(1, 0), Vector2.zero, new Vector2(0, 120));
         var accent = UIKit.NewRect("Accent", bottom);
         UIKit.Place(accent, new Vector2(0, 1), Vector2.one, new Vector2(0, -3), Vector2.zero);
         UIKit.AddImage(accent, null, Cyan);
 
         // --- Izquierda: botón QUIPU-0
         var er = UIKit.NewRect("EvolveButton", bottom);
-        UIKit.Place(er, Vector2.zero, new Vector2(0, 1), new Vector2(16, 10), new Vector2(396, -10));
-        var eb = UIKit.AddButton(er, S.windowButton, new Color(0.12f, 0.35f, 0.4f), true);
+        UIKit.Place(er, Vector2.zero, new Vector2(0, 1), new Vector2(14, 8), new Vector2(360, -8));
+        var eb = UIKit.AddButton(er, S.windowButton, new Color(0.28f, 0.72f, 0.44f), true);
         var hexR = UIKit.NewRect("Hex", er);
-        UIKit.PlaceFixed(hexR, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(14, 0), new Vector2(150, 132));
+        UIKit.PlaceFixed(hexR, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(12, 0), new Vector2(88, 78));
         var hexImg = UIKit.AddImage(hexR, S.hexBig, Color.white); hexImg.preserveAspect = true;
-        var title = Txt(er, "Title", "QUIPU-0\nEVOLUCIÓN", 30, Color.white, TextAnchor.MiddleLeft, FontStyle.Bold, new Vector2(0, 0.5f), Vector2.one, new Vector2(176, 0), new Vector2(-8, -12));
+        var title = Txt(er, "Title", "QUIPU-0 · EVOLUCIÓN", 22, Color.white, TextAnchor.MiddleLeft, FontStyle.Bold, new Vector2(0, 0.5f), Vector2.one, new Vector2(110, 4), new Vector2(-8, -4));
         var ol = title.gameObject.AddComponent<Outline>(); ol.effectColor = Color.black; ol.effectDistance = new Vector2(2, -2);
-        var pts = Txt(er, "Points", "", 18, Lime, TextAnchor.MiddleLeft, FontStyle.Normal, Vector2.zero, new Vector2(1, 0.5f), new Vector2(176, 12), new Vector2(-8, 0));
+        var pts = Txt(er, "Points", "", 16, Lime, TextAnchor.MiddleLeft, FontStyle.Normal, Vector2.zero, new Vector2(1, 0.5f), new Vector2(110, 6), new Vector2(-8, 4));
         var br = UIKit.NewRect("Badge", er);
-        UIKit.PlaceFixed(br, Vector2.one, Vector2.one, new Vector2(-6, -6), new Vector2(54, 48));
+        UIKit.PlaceFixed(br, Vector2.one, Vector2.one, new Vector2(-4, -4), new Vector2(40, 36));
         var badge = UIKit.AddImage(br, S.hexAlert, Color.white); badge.preserveAspect = true;
-        var bt = UIKit.Label(br, "Text", "!", 28, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold);
+        var bt = UIKit.Label(br, "Text", "!", 22, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold);
         hud.evolveButton = eb; hud.codePointsText = pts; hud.badge = badge; hud.badgeText = bt;
         br.gameObject.SetActive(false);
 
-        // --- Centro: panel de departamento
+        // --- Centro: panel de departamento (sin superposición)
         var rp = Panel(bottom, "RegionPanel", S, DarkDeep);
-        UIKit.Place(rp, Vector2.zero, Vector2.one, new Vector2(410, 6), new Vector2(-590, -8));
+        UIKit.Place(rp, Vector2.zero, Vector2.one, new Vector2(372, 8), new Vector2(-530, -8));
         var content = UIKit.NewRect("Content", rp); UIKit.Stretch(content);
         hud.regionContent = content.gameObject;
 
-        hud.regionNameText = Txt(content, "Name", "", 32, Lime, TextAnchor.UpperLeft, FontStyle.Bold, new Vector2(0, 1), new Vector2(0.45f, 1), new Vector2(16, -44), new Vector2(0, -6));
-        hud.regionBiomeText = Txt(content, "Biome", "", 19, Cyan, TextAnchor.UpperRight, FontStyle.Normal, new Vector2(0.4f, 1), Vector2.one, new Vector2(0, -38), new Vector2(-16, -10));
+        hud.regionNameText = Txt(content, "Name", "", 22, Lime, TextAnchor.MiddleLeft, FontStyle.Bold, new Vector2(0, 1), new Vector2(0.42f, 1), new Vector2(14, -28), new Vector2(0, -4));
+        hud.regionBiomeText = Txt(content, "Biome", "", 15, Cyan, TextAnchor.MiddleRight, FontStyle.Normal, new Vector2(0.4f, 1), Vector2.one, new Vector2(0, -28), new Vector2(-14, -4));
 
-        Txt(content, "AwLabel", "CONCIENCIA", 18, new Color(0.7f, 0.85f, 1f), TextAnchor.LowerLeft, FontStyle.Bold, new Vector2(0, 1), new Vector2(0, 1), new Vector2(16, -72), new Vector2(396, -48));
-        hud.awarenessBar = UIKit.CreateBar(content, "AwarenessBar", S, S.barFillBlue, 22);
-        UIKit.PlaceFixed((RectTransform)hud.awarenessBar.transform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(16, -72), new Vector2(380, 53));
-        Txt(content, "InfraLabel", "INFRAESTRUCTURA DESMANTELADA", 18, new Color(1f, 0.9f, 0.5f), TextAnchor.LowerLeft, FontStyle.Bold, new Vector2(0, 1), new Vector2(0, 1), new Vector2(480, -72), new Vector2(880, -48));
-        hud.infraBar = UIKit.CreateBar(content, "InfraBar", S, S.barFillGold, 22);
-        UIKit.PlaceFixed((RectTransform)hud.infraBar.transform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(480, -72), new Vector2(380, 53));
+        Txt(content, "AwLabel", "CONCIENCIA", 14, new Color(0.7f, 0.85f, 1f), TextAnchor.LowerLeft, FontStyle.Bold, new Vector2(0, 1), new Vector2(0, 1), new Vector2(16, -46), new Vector2(380, -28));
+        hud.awarenessBar = UIKit.CreateBar(content, "AwarenessBar", S, S.barFillBlue, 16);
+        UIKit.PlaceFixed((RectTransform)hud.awarenessBar.transform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(16, -47), new Vector2(350, 29));
+        Txt(content, "InfraLabel", "INFRAESTRUCTURA DESMANTELADA", 14, new Color(1f, 0.9f, 0.5f), TextAnchor.LowerLeft, FontStyle.Bold, new Vector2(0, 1), new Vector2(0, 1), new Vector2(400, -46), new Vector2(780, -28));
+        hud.infraBar = UIKit.CreateBar(content, "InfraBar", S, S.barFillGold, 16);
+        UIKit.PlaceFixed((RectTransform)hud.infraBar.transform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(400, -47), new Vector2(350, 29));
 
         string[] flagNames = { "MINA", "PETRÓLEO", "CLÚSTER IA", "AEROPUERTO", "FIREWALL", "BONO" };
         Sprite[] flagIcons = { icons.mineIcon, icons.oilIcon, icons.aiClusterIcon, icons.airportIcon, icons.firewallIcon, icons.bubbleBonoSprite };
@@ -297,30 +312,31 @@ public static class GameHUDBuilder
         for (int i = 0; i < 6; i++)
         {
             var g = UIKit.NewRect("Flag_" + flagNames[i], content);
-            UIKit.PlaceFixed(g, Vector2.zero, Vector2.zero, new Vector2(12 + i * 150, 10), new Vector2(144, 36));
+            UIKit.PlaceFixed(g, Vector2.zero, Vector2.zero, new Vector2(14 + i * 162, 4), new Vector2(156, 22));
             var ir = UIKit.NewRect("Icon", g);
-            UIKit.PlaceFixed(ir, new Vector2(0, 0.5f), new Vector2(0, 0.5f), Vector2.zero, new Vector2(34, 30));
+            UIKit.PlaceFixed(ir, new Vector2(0, 0.5f), new Vector2(0, 0.5f), Vector2.zero, new Vector2(22, 20));
             var im = UIKit.AddImage(ir, flagIcons[i], Color.white); im.preserveAspect = true;
             var lr = UIKit.NewRect("Label", g);
-            UIKit.Place(lr, Vector2.zero, Vector2.one, new Vector2(38, 0), Vector2.zero);
-            var lt = UIKit.AddText(lr, flagNames[i], 15, flagCols[i], TextAnchor.MiddleLeft, FontStyle.Bold);
+            UIKit.Place(lr, Vector2.zero, Vector2.one, new Vector2(26, 0), Vector2.zero);
+            var lt = UIKit.AddText(lr, flagNames[i], 13, flagCols[i], TextAnchor.MiddleLeft, FontStyle.Bold);
             if (i == 5) hud.bonoText = lt;
             hud.flagGroups[i] = g.gameObject;
             g.gameObject.SetActive(false);
         }
-        hud.noSelectionText = Txt(rp, "NoSelection", "SELECCIONA UN DEPARTAMENTO DEL MAPA\n<size=18>para ver su información</size>", 26, new Color(0.45f, 0.75f, 0.9f), TextAnchor.MiddleCenter, FontStyle.Bold, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+        content.gameObject.SetActive(false);
+        hud.noSelectionText = Txt(rp, "NoSelection", "SELECCIONA UN DEPARTAMENTO DEL MAPA", 24, Lime, TextAnchor.MiddleCenter, FontStyle.Bold, Vector2.zero, Vector2.one, new Vector2(16, 4), new Vector2(-16, -4));
 
         // --- Derecha: barras globales
         var gp = Panel(bottom, "GlobalPanel", S, DarkDeep);
-        UIKit.Place(gp, new Vector2(1, 0), Vector2.one, new Vector2(-580, 6), new Vector2(-16, -8));
+        UIKit.Place(gp, new Vector2(1, 0), Vector2.one, new Vector2(-518, 8), new Vector2(-14, -8));
         hud.ecnPanelImage = gp.GetComponent<Image>();
 
-        Txt(gp, "RecLabel", "PERÚ RECUPERADO", 21, Lime, TextAnchor.LowerLeft, FontStyle.Bold, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(-200, -34), new Vector2(200, -8));
-        hud.recoveredBar = UIKit.CreateBar(gp, "RecoveredBar", S, S.barFillGreen, 26);
-        UIKit.PlaceFixed((RectTransform)hud.recoveredBar.transform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -36), new Vector2(400, 56));
-        hud.ecnLabel = Txt(gp, "EcnLabel", "INTERVENCIÓN ECN", 21, new Color(1f, 0.6f, 0.55f), TextAnchor.LowerLeft, FontStyle.Bold, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(-200, -118), new Vector2(200, -92));
-        hud.ecnBar = UIKit.CreateBar(gp, "EcnBar", S, S.barFillRed, 26);
-        UIKit.PlaceFixed((RectTransform)hud.ecnBar.transform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -120), new Vector2(400, 56));
+        Txt(gp, "RecLabel", "PERÚ RECUPERADO", 15, Lime, TextAnchor.LowerLeft, FontStyle.Bold, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(-210, -21), new Vector2(210, -3));
+        hud.recoveredBar = UIKit.CreateBar(gp, "RecoveredBar", S, S.barFillGreen, 18);
+        UIKit.PlaceFixed((RectTransform)hud.recoveredBar.transform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -22), new Vector2(420, 28));
+        hud.ecnLabel = Txt(gp, "EcnLabel", "INTERVENCIÓN ECN", 15, new Color(1f, 0.6f, 0.55f), TextAnchor.LowerLeft, FontStyle.Bold, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(-210, -71), new Vector2(210, -53));
+        hud.ecnBar = UIKit.CreateBar(gp, "EcnBar", S, S.barFillRed, 18);
+        UIKit.PlaceFixed((RectTransform)hud.ecnBar.transform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -72), new Vector2(420, 28));
     }
 
     // ------------------------------------------------------------------ tooltip
@@ -411,17 +427,31 @@ public static class GameHUDBuilder
         var ol = pt.gameObject.AddComponent<Outline>(); ol.effectColor = Color.black; ol.effectDistance = new Vector2(2, -2);
         flow.popup = cg; flow.popupText = pt;
 
-        // Opciones
+        // Opciones (con volumen de música/SFX y volver al Menú Principal)
         var opt = UIKit.NewRect("OptionsPanel", root); UIKit.Stretch(opt);
-        UIKit.AddImage(opt, null, new Color(0, 0, 0, 0.65f), false, true);
+        UIKit.AddImage(opt, null, new Color(0, 0, 0, 0.72f), false, true);
         var ow = Panel(opt, "Window", S, Dark);
-        UIKit.PlaceFixed(ow, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(560, 380));
-        Txt(ow, "Title", "OPCIONES", 40, Lime, TextAnchor.MiddleCenter, FontStyle.Bold, new Vector2(0, 1), Vector2.one, new Vector2(0, -90), new Vector2(0, -20));
-        var oc = WindowButton(ow, "Continue", "CONTINUAR", 30, S, new Color(0.3f, 0.75f, 0.35f), out _);
-        UIKit.PlaceFixed((RectTransform)oc.transform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -150), new Vector2(440, 80));
-        var orr = WindowButton(ow, "Restart", "REINICIAR PARTIDA", 30, S, new Color(0.9f, 0.3f, 0.3f), out _);
-        UIKit.PlaceFixed((RectTransform)orr.transform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -250), new Vector2(440, 80));
-        flow.optionsPanel = opt.gameObject; flow.optionsContinue = oc; flow.optionsRestart = orr; flow.gearButton = gear;
+        UIKit.PlaceFixed(ow, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(640, 600));
+        Txt(ow, "Title", "OPCIONES", 40, Lime, TextAnchor.MiddleCenter, FontStyle.Bold, new Vector2(0, 1), Vector2.one, new Vector2(0, -82), new Vector2(0, -16));
+
+        var soundIcon = Single(Prinbles + "/Icon/SoundOn@2x.png");
+        flow.musicSlider = MakeSlider(ow, "MusicSlider", "MÚSICA DE FONDO", soundIcon, S, -110);
+        flow.sfxSlider = MakeSlider(ow, "SfxSlider", "EFECTOS (BURBUJAS / UI)", soundIcon, S, -195);
+
+        var oc = IconWindowButton(ow, "Continue", "CONTINUAR", 28, S, Single(Prinbles + "/Icon/Play@2x.png"), new Color(0.30f, 0.78f, 0.42f));
+        UIKit.PlaceFixed((RectTransform)oc.transform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -295), new Vector2(480, 74));
+
+        var orr = IconWindowButton(ow, "Restart", "REINICIAR PARTIDA", 28, S, Single(Prinbles + "/Icon/Replay@2x.png"), new Color(0.85f, 0.58f, 0.22f));
+        UIKit.PlaceFixed((RectTransform)orr.transform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -385), new Vector2(480, 74));
+
+        var omm = IconWindowButton(ow, "MainMenu", "MENÚ PRINCIPAL", 28, S, Single(Prinbles + "/Icon/Home@2x.png"), new Color(0.82f, 0.30f, 0.28f));
+        UIKit.PlaceFixed((RectTransform)omm.transform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -475), new Vector2(480, 74));
+
+        flow.optionsPanel = opt.gameObject;
+        flow.optionsContinue = oc;
+        flow.optionsRestart = orr;
+        flow.optionsMainMenu = omm;
+        flow.gearButton = gear;
 
         // Victoria / Derrota
         MakeEnd(root, "VictoryPanel", "¡VICTORIA!", "El Perú despierta: la infraestructura extractiva cae y los ecosistemas renacen.", new Color(0.4f, 1f, 0.5f), S, out flow.victoryPanel, out flow.victoryStats, out flow.victoryAgain);
@@ -443,6 +473,194 @@ public static class GameHUDBuilder
         UIKit.PlaceFixed((RectTransform)again.transform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 110), new Vector2(520, 100));
         panel = p.gameObject;
         p.gameObject.SetActive(false);
+    }
+
+    // ------------------------------------------------------------------ popups narrativos de eventos
+    static void BuildEventPopup(RectTransform root, EventPopupUI ui, UISpriteSet S)
+    {
+        var overlay = UIKit.NewRect("EventPopupModal", root); UIKit.Stretch(overlay);
+        UIKit.AddImage(overlay, null, new Color(0.02f, 0.05f, 0.03f, 0.72f), false, true);
+        var win = Panel(overlay, "Window", S, new Color(0.11f, 0.24f, 0.16f, 0.98f));
+        UIKit.PlaceFixed(win, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(820, 420));
+
+        var head = UIKit.NewRect("Header", win);
+        UIKit.Place(head, new Vector2(0, 1), Vector2.one, new Vector2(18, -86), new Vector2(-18, -16));
+        UIKit.AddImage(head, S.windowHeader, new Color(0.22f, 0.45f, 0.28f, 1f), true);
+
+        var ir = UIKit.NewRect("Icon", head);
+        UIKit.PlaceFixed(ir, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(16, 0), new Vector2(48, 48));
+        var iconImg = UIKit.AddImage(ir, S.popupNatureIcon, Lime); iconImg.preserveAspect = true;
+
+        var title = Txt(head, "Title", "", 26, Color.white, TextAnchor.MiddleLeft, FontStyle.Bold, Vector2.zero, Vector2.one, new Vector2(78, 0), new Vector2(-16, 0));
+        var tol = title.gameObject.AddComponent<Outline>(); tol.effectColor = Color.black; tol.effectDistance = new Vector2(2, -2);
+
+        var body = Txt(win, "Body", "", 24, new Color(0.90f, 0.98f, 0.92f), TextAnchor.MiddleCenter, FontStyle.Normal, Vector2.zero, Vector2.one, new Vector2(36, 110), new Vector2(-36, -98));
+        var cont = WindowButton(win, "ContinueButton", "CONTINUAR", 28, S, new Color(0.28f, 0.78f, 0.42f), out _);
+        UIKit.PlaceFixed((RectTransform)cont.transform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 22), new Vector2(320, 72));
+
+        ui.panelRoot = overlay.gameObject;
+        ui.windowRect = win;
+        ui.titleText = title;
+        ui.bodyText = body;
+        ui.iconImage = iconImg;
+        ui.continueButton = cont;
+        ui.natureIcon = S.popupNatureIcon;
+        ui.containmentIcon = S.popupAlertIcon;
+        overlay.gameObject.SetActive(false);
+    }
+
+    static Button IconWindowButton(RectTransform parent, string name, string label, int size, UISpriteSet S, Sprite icon, Color tint)
+    {
+        var b = WindowButton(parent, name, label, size, S, tint, out var txt);
+        if (icon != null)
+        {
+            var r = (RectTransform)b.transform;
+            var ir = UIKit.NewRect("Icon", r);
+            UIKit.PlaceFixed(ir, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(22, 0), new Vector2(40, 40));
+            var im = UIKit.AddImage(ir, icon, Color.white); im.preserveAspect = true;
+            ((RectTransform)txt.transform).offsetMin = new Vector2(46, 0);
+        }
+        return b;
+    }
+
+    static Slider MakeSlider(RectTransform parent, string name, string label, Sprite icon, UISpriteSet S, float yTop)
+    {
+        var row = UIKit.NewRect(name, parent);
+        UIKit.PlaceFixed(row, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, yTop), new Vector2(520, 68));
+
+        var ir = UIKit.NewRect("Icon", row);
+        UIKit.PlaceFixed(ir, new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, -2), new Vector2(26, 26));
+        var im = UIKit.AddImage(ir, icon, Lime); im.preserveAspect = true;
+
+        Txt(row, "Label", label, 18, new Color(0.88f, 0.98f, 0.90f), TextAnchor.MiddleLeft, FontStyle.Bold, new Vector2(0, 1), Vector2.one, new Vector2(34, -28), Vector2.zero);
+
+        var sr = UIKit.NewRect("Slider", row);
+        UIKit.Place(sr, Vector2.zero, new Vector2(1, 0), new Vector2(4, 4), new Vector2(-4, 30));
+        var sl = sr.gameObject.AddComponent<Slider>();
+        sl.minValue = 0f; sl.maxValue = 1f; sl.value = 0.75f;
+
+        var bg = UIKit.NewRect("Background", sr); UIKit.Stretch(bg);
+        UIKit.AddImage(bg, S.windowPanel, new Color(0.04f, 0.09f, 0.06f, 1f), true);
+
+        var fillArea = UIKit.NewRect("Fill Area", sr);
+        UIKit.Place(fillArea, Vector2.zero, Vector2.one, new Vector2(4, 4), new Vector2(-4, -4));
+        var fill = UIKit.NewRect("Fill", fillArea); UIKit.Stretch(fill);
+        var fillImg = UIKit.AddImage(fill, null, new Color(0.35f, 0.90f, 0.45f, 1f));
+
+        var handleArea = UIKit.NewRect("Handle Slide Area", sr);
+        UIKit.Place(handleArea, Vector2.zero, Vector2.one, new Vector2(10, 0), new Vector2(-10, 0));
+        var handle = UIKit.NewRect("Handle", handleArea);
+        UIKit.PlaceFixed(handle, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(26, 32));
+        var handleImg = UIKit.AddImage(handle, S.circleBacking, Color.white, true, true);
+
+        sl.fillRect = fill; sl.handleRect = handle; sl.targetGraphic = handleImg;
+        return sl;
+    }
+
+    // ------------------------------------------------------------------ menú de inicio PERÚ 2030
+    static void BuildMainMenu(RectTransform root, MainMenuUI menu, UISpriteSet S)
+    {
+        var mr = UIKit.NewRect("MainMenuPanel", root); UIKit.Stretch(mr);
+        UIKit.AddImage(mr, null, new Color(0.02f, 0.08f, 0.04f, 1f), false, true);
+
+        var bgR = UIKit.NewRect("Background", mr); UIKit.Stretch(bgR);
+        var bgImg = UIKit.AddImage(bgR, S.mainMenuBg, Color.white);
+        bgImg.preserveAspect = true;
+        var arf = bgR.gameObject.AddComponent<AspectRatioFitter>();
+        arf.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+        arf.aspectRatio = S.mainMenuBg != null ? S.mainMenuBg.rect.width / Mathf.Max(1f, S.mainMenuBg.rect.height) : 16f / 9f;
+
+        var shade = UIKit.NewRect("Shade", mr); UIKit.Stretch(shade);
+        UIKit.AddImage(shade, null, new Color(0.02f, 0.09f, 0.05f, 0.60f));
+
+        var starSprite = Single(Prinbles + "/Star/Active@2x.png");
+        var sparkSprite = Single(Prinbles + "/Icon/Spark@2x.png");
+        var shieldSprite = Single(Prinbles + "/Icon/Shield@2x.png");
+        var heartSprite = Single(Prinbles + "/Icon/Heart@2x.png");
+
+        // --- Tarjeta izquierda: Título y Botones ---
+        var card = Panel(mr, "MenuCard", S, new Color(0.07f, 0.19f, 0.12f, 0.94f));
+        UIKit.PlaceFixed(card, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-300, 0), new Vector2(680, 680));
+
+        // Emblema superior con estrellas e ícono central
+        for (int i = -1; i <= 1; i++)
+        {
+            var sr = UIKit.NewRect("Emblem_" + (i + 1), card);
+            UIKit.PlaceFixed(sr, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(i * 64, -36), new Vector2(i == 0 ? 54 : 38, i == 0 ? 54 : 38));
+            var im = UIKit.AddImage(sr, i == 0 ? sparkSprite : starSprite, i == 0 ? Lime : new Color(1f, 0.88f, 0.35f));
+            im.preserveAspect = true;
+        }
+
+        var t = Txt(card, "Title", "PERÚ 2030", 84, Lime, TextAnchor.MiddleCenter, FontStyle.Bold, new Vector2(0, 1), Vector2.one, new Vector2(20, -210), new Vector2(-20, -90));
+        var tol = t.gameObject.AddComponent<Outline>(); tol.effectColor = Color.black; tol.effectDistance = new Vector2(3, -3);
+        Txt(card, "Subtitle", "Restauración Ecológica Nacional", 28, new Color(0.88f, 0.99f, 0.92f), TextAnchor.MiddleCenter, FontStyle.Italic, new Vector2(0, 1), Vector2.one, new Vector2(20, -260), new Vector2(-20, -206));
+
+        var play = IconWindowButton(card, "PlayButton", "JUGAR", 34, S, Single(Prinbles + "/Icon/Play@2x.png"), new Color(0.32f, 0.85f, 0.45f));
+        UIKit.PlaceFixed((RectTransform)play.transform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -310), new Vector2(460, 88));
+
+        var how = IconWindowButton(card, "HowToPlayButton", "CÓMO JUGAR", 28, S, Single(Prinbles + "/Icon/Levels@2x.png"), new Color(0.24f, 0.65f, 0.42f));
+        UIKit.PlaceFixed((RectTransform)how.transform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -420), new Vector2(460, 80));
+
+        var quit = IconWindowButton(card, "QuitButton", "SALIR", 28, S, Single(Prinbles + "/Icon/Cross@2x.png"), new Color(0.78f, 0.32f, 0.30f));
+        UIKit.PlaceFixed((RectTransform)quit.transform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -522), new Vector2(460, 80));
+
+        // --- Tarjeta derecha: Perfil, Experiencia y Récords ---
+        var prof = Panel(mr, "ProfileCard", S, new Color(0.06f, 0.16f, 0.10f, 0.94f));
+        UIKit.PlaceFixed(prof, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(350, 0), new Vector2(560, 680));
+
+        var pHead = UIKit.NewRect("Header", prof);
+        UIKit.Place(pHead, new Vector2(0, 1), Vector2.one, new Vector2(18, -94), new Vector2(-18, -18));
+        UIKit.AddImage(pHead, S.windowHeader, new Color(0.22f, 0.46f, 0.28f, 1f), true);
+        var pStar = UIKit.NewRect("Star", pHead);
+        UIKit.PlaceFixed(pStar, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(18, 0), new Vector2(44, 44));
+        var pStarImg = UIKit.AddImage(pStar, starSprite, new Color(1f, 0.88f, 0.35f)); pStarImg.preserveAspect = true;
+        Txt(pHead, "Title", "PERFIL Y RÉCORDS", 26, Color.white, TextAnchor.MiddleLeft, FontStyle.Bold, Vector2.zero, Vector2.one, new Vector2(74, 0), new Vector2(-12, 0));
+
+        menu.rankLevelText = Txt(prof, "RankLevel", "NIVEL 1", 26, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold, new Vector2(0, 1), Vector2.one, new Vector2(20, -154), new Vector2(-20, -108));
+        menu.xpText = Txt(prof, "XPText", "EXPERIENCIA: 0 XP", 20, new Color(0.86f, 0.98f, 0.88f), TextAnchor.MiddleCenter, FontStyle.Normal, new Vector2(0, 1), Vector2.one, new Vector2(20, -192), new Vector2(-20, -156));
+        menu.xpBar = UIKit.CreateBar(prof, "XPBar", S, S.barFillGreen, 18);
+        UIKit.PlaceFixed((RectTransform)menu.xpBar.transform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -204), new Vector2(440, 36));
+
+        var recBox = Panel(prof, "RecordsBox", S, DarkDeep, false);
+        UIKit.Place(recBox, Vector2.zero, Vector2.one, new Vector2(24, 140), new Vector2(-24, -264));
+        menu.recordsText = Txt(recBox, "RecordsText", "", 22, Color.white, TextAnchor.MiddleLeft, FontStyle.Normal, Vector2.zero, Vector2.one, new Vector2(26, 16), new Vector2(-26, -16));
+
+        // Pilares visuales con íconos en el pie de la tarjeta de perfil
+        Sprite[] pilIc = { sparkSprite, heartSprite, shieldSprite };
+        string[] pilTx = { "PROPAGACIÓN", "NATURALEZA", "RESILIENCIA" };
+        for (int i = 0; i < 3; i++)
+        {
+            var pr = UIKit.NewRect("Pillar_" + i, prof);
+            UIKit.PlaceFixed(pr, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(-165 + i * 165, 24), new Vector2(150, 96));
+            var pi = UIKit.NewRect("Icon", pr);
+            UIKit.PlaceFixed(pi, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -10), new Vector2(44, 44));
+            var pim = UIKit.AddImage(pi, pilIc[i], Lime); pim.preserveAspect = true;
+            Txt(pr, "Label", pilTx[i], 15, new Color(0.84f, 0.96f, 0.86f), TextAnchor.LowerCenter, FontStyle.Bold, Vector2.zero, Vector2.one, new Vector2(0, 6), Vector2.zero);
+        }
+
+        // Modal Cómo Jugar
+        var htp = UIKit.NewRect("HowToPlayPanel", mr); UIKit.Stretch(htp);
+        UIKit.AddImage(htp, null, new Color(0, 0, 0, 0.75f), false, true);
+        var hw = Panel(htp, "Window", S, new Color(0.09f, 0.21f, 0.14f, 0.98f));
+        UIKit.PlaceFixed(hw, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(920, 560));
+        Txt(hw, "Title", "CÓMO JUGAR", 38, Lime, TextAnchor.MiddleCenter, FontStyle.Bold, new Vector2(0, 1), Vector2.one, new Vector2(20, -86), new Vector2(-20, -18));
+        Txt(hw, "Body",
+            "• <b>INICIO:</b> Elige un departamento del Perú donde impactará el meteorito QUIPU-0.\n\n" +
+            "• <b>BURBUJAS EN EL MAPA:</b> Haz clic en ellas para ganar Puntos de Código (+4/+6/+8), neutralizar Bonos Progreso (-3% ECN) o bloquear vuelos de los ECN.\n\n" +
+            "• <b>EVOLUCIÓN:</b> Abre el Árbol QUIPU-0 para mejorar Propagación, Impacto ecológico y Resiliencia.\n\n" +
+            "• <b>EXPERIENCIA Y VICTORIA:</b> Recupera el 100% de las 25 regiones antes de que la Intervención ECN llegue al 100%. Cada partida suma XP y guarda tu récord.",
+            22, Color.white, TextAnchor.MiddleLeft, FontStyle.Normal, Vector2.zero, Vector2.one, new Vector2(40, 108), new Vector2(-40, -96));
+        var closeHtp = WindowButton(hw, "CloseButton", "ENTENDIDO", 28, S, new Color(0.30f, 0.80f, 0.44f), out _);
+        UIKit.PlaceFixed((RectTransform)closeHtp.transform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 22), new Vector2(320, 72));
+        htp.gameObject.SetActive(false);
+
+        menu.menuRoot = mr.gameObject;
+        menu.howToPlayPanel = htp.gameObject;
+        menu.playButton = play;
+        menu.howToPlayButton = how;
+        menu.closeHowToPlayButton = closeHtp;
+        menu.quitButton = quit;
+        mr.gameObject.SetActive(true);
     }
 }
 #endif

@@ -42,8 +42,21 @@ public static class UIAssetPreparer
         SetSingle(Dir + "/Windows_Button_Pressed.png", 4, true);
         SetSingle(Dir + "/Windows_Inner_Frame.png", 4, true);
         SetSingle(Dir + "/Background.jpg", 0, false);
+        string pngtree = Dir + "/—Pngtree—abstract green background for free_2443119.jpg";
+        if (File.Exists(Path.Combine(Directory.GetCurrentDirectory(), pngtree))) SetSingle(pngtree, 0, false);
         if (Directory.Exists(Dir + "/Icons"))
             foreach (var f in Directory.GetFiles(Dir + "/Icons", "*.png")) SetSingle(f.Replace('\\', '/'), 0, false);
+
+        string prinbles = Dir + "/Prinbles_Asset_UNDER (v 1.1) (9_7_2023)/png@2x";
+        if (Directory.Exists(prinbles))
+        {
+            foreach (var f in Directory.GetFiles(prinbles, "*.png", SearchOption.AllDirectories))
+            {
+                string p = f.Replace('\\', '/');
+                int border = p.Contains("/Icon/") || p.Contains("/Star/") || p.Contains("/Bullet") ? 0 : 28;
+                SetSingle(p, border, false);
+            }
+        }
     }
 
     static void GenerateBars()

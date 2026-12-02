@@ -12,12 +12,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9cfc1a0630c91fa419fec349fe9a085b, type: 3}
   m_Name: IconRegistry
   m_EditorClassIdentifier: Assembly-CSharp::IconRegistry
-  bubbleSpreadSprite: {fileID: 5515318540555754188, guid: 488b79313834f8fa1a82956740643835, type: 3}
-  bubbleMilestoneSprite: {fileID: -238774490246271257, guid: 488b79313834f8fa1a82956740643835, type: 3}
-  bubbleBonoSprite: {fileID: 7789841485354023668, guid: 488b79313834f8fa1a82956740643835, type: 3}
-  bubbleECNPlaneSprite: {fileID: 1352630004437664484, guid: 488b79313834f8fa1a82956740643835, type: 3}
-  mineIcon: {fileID: -9202451311939948653, guid: 488b79313834f8fa1a82956740643835, type: 3}
-  oilIcon: {fileID: 5575162885143790704, guid: 488b79313834f8fa1a82956740643835, type: 3}
-  aiClusterIcon: {fileID: -3653655287792931336, guid: 488b79313834f8fa1a82956740643835, type: 3}
-  airportIcon: {fileID: -3381844441444554235, guid: 488b79313834f8fa1a82956740643835, type: 3}
-  firewallIcon: {fileID: -6941228471316275439, guid: 488b79313834f8fa1a82956740643835, type: 3}
+  bubbleSpreadSprite: {fileID: 1656102717, guid: 50be531f27286944894c069875b2372a, type: 3}
+  bubbleRiverMilestoneSprite: {fileID: 1107086133, guid: 50be531f27286944894c069875b2372a, type: 3}
+  bubbleInfraMilestoneSprite: {fileID: -186530244, guid: 50be531f27286944894c069875b2372a, type: 3}
+  bubbleMutationSprite: {fileID: -745797244, guid: 50be531f27286944894c069875b2372a, type: 3}
+  bubbleBonoSprite: {fileID: -55463929, guid: 50be531f27286944894c069875b2372a, type: 3}
+  bubbleECNPlaneSprite: {fileID: -1716473673, guid: 50be531f27286944894c069875b2372a, type: 3}
+  bubbleMilestoneSprite: {fileID: -186530244, guid: 50be531f27286944894c069875b2372a, type: 3}
+  stateNormal: {fileID: -218571963, guid: fd1904cf739153c0daa5cf386d0fee8b, type: 3}
+  stateHover: {fileID: 219021329, guid: fd1904cf739153c0daa5cf386d0fee8b, type: 3}
+  stateUrgent: {fileID: -238256278, guid: fd1904cf739153c0daa5cf386d0fee8b, type: 3}
+  popFrame1: {fileID: 807140226, guid: fd1904cf739153c0daa5cf386d0fee8b, type: 3}
+  popFrame2: {fileID: -2017474741, guid: fd1904cf739153c0daa5cf386d0fee8b, type: 3}
+  popFrame3: {fileID: -769333180, guid: fd1904cf739153c0daa5cf386d0fee8b, type: 3}
+  mineIcon: {fileID: -617636399, guid: f27daff9cc6ad647bae965005227f9e5, type: 3}
+  oilIcon: {fileID: 1282310209, guid: f27daff9cc6ad647bae965005227f9e5, type: 3}
+  aiClusterIcon: {fileID: 883681088, guid: f27daff9cc6ad647bae965005227f9e5, type: 3}
+  airportIcon: {fileID: 1661556528, guid: f27daff9cc6ad647bae965005227f9e5, type: 3}
+  firewallIcon: {fileID: -2035811720, guid: f27daff9cc6ad647bae965005227f9e5, type: 3}
+  ecnRadarIcon: {fileID: -964077846, guid: f27daff9cc6ad647bae965005227f9e5, type: 3}

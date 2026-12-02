@@ -35,5 +35,8 @@ public class UISpriteSet : ScriptableObject
     public Sprite windowButton;
     public Sprite windowButtonPressed;
     public Sprite treeBackground;
+    public Sprite mainMenuBg;
+    public Sprite popupNatureIcon;
+    public Sprite popupAlertIcon;
 }
 
