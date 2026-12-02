@@ -832,6 +832,33 @@ public static class GameHUDBuilder
         menu.howToPlayButton = how;
         menu.closeHowToPlayButton = closeHtp;
         menu.quitButton = quit;
+
+        var onSp = Single(Prinbles + "/Icon/SoundOn@2x.png");
+        var offSp = Single(Prinbles + "/Icon/SoundOff@2x.png");
+        var mBtn = SquareIconButton(mr, "MuteButton", onSp, null, S, new Color(0.18f, 0.42f, 0.28f, 0.96f), out _);
+        UIKit.PlaceFixed((RectTransform)mBtn.transform, Vector2.one, Vector2.one, new Vector2(-28, -28), new Vector2(62, 62));
+        menu.muteButton = mBtn;
+        menu.muteIcon = mBtn.transform.Find("Icon")?.GetComponent<Image>();
+        menu.soundOnSprite = onSp;
+        menu.soundOffSprite = offSp;
+
+        // Popover regulador de volumen debajo del botón de sonido
+        var pop = Panel(mr, "AudioPopover", S, SurfaceCard);
+        UIKit.PlaceFixed(pop, Vector2.one, Vector2.one, new Vector2(-28, -98), new Vector2(360, 242));
+        var ms = MakeSlider(pop, "MenuMusicSlider", "MÚSICA", onSp, S, -14);
+        UIKit.PlaceFixed((RectTransform)ms.transform.parent, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -14), new Vector2(320, 64));
+        var ss = MakeSlider(pop, "MenuSfxSlider", "EFECTOS", onSp, S, -88);
+        UIKit.PlaceFixed((RectTransform)ss.transform.parent, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -88), new Vector2(320, 64));
+        var muteAll = WindowButton(pop, "MuteAllButton", "SILENCIAR TODO", 18, S, new Color(0.68f, 0.26f, 0.26f), out var muteAllTxt);
+        UIKit.PlaceFixed((RectTransform)muteAll.transform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 16), new Vector2(316, 48));
+        pop.gameObject.SetActive(false);
+
+        menu.audioPopover = pop.gameObject;
+        menu.musicSlider = ms;
+        menu.sfxSlider = ss;
+        menu.muteAllButton = muteAll;
+        menu.muteAllLabel = muteAllTxt;
+
         mr.gameObject.SetActive(true);
     }
 }

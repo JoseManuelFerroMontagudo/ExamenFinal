@@ -10,6 +10,15 @@ public class MainMenuUI : MonoBehaviour
     public Button howToPlayButton;
     public Button closeHowToPlayButton;
     public Button quitButton;
+    public Button muteButton;
+    public Image muteIcon;
+    public Sprite soundOnSprite;
+    public Sprite soundOffSprite;
+    public GameObject audioPopover;
+    public Slider musicSlider;
+    public Slider sfxSlider;
+    public Button muteAllButton;
+    public Text muteAllLabel;
 
     [Header("Perfil y Récords")]
     public Text rankLevelText;
@@ -35,18 +44,66 @@ public class MainMenuUI : MonoBehaviour
             if (howToPlayPanel != null) howToPlayPanel.SetActive(false);
         });
         if (quitButton != null) quitButton.onClick.AddListener(OnQuit);
+        if (muteButton != null) muteButton.onClick.AddListener(ToggleAudioPopover);
+        if (muteAllButton != null) muteAllButton.onClick.AddListener(() => { if (AudioManager.Instance != null) AudioManager.Instance.ToggleMute(); });
+        if (musicSlider != null)
+            musicSlider.onValueChanged.AddListener(v => { if (AudioManager.Instance != null) AudioManager.Instance.SetMusicVolume(v); });
+        if (sfxSlider != null)
+            sfxSlider.onValueChanged.AddListener(v => { if (AudioManager.Instance != null) AudioManager.Instance.SetSFXVolume(v); });
+
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.OnMuteChanged += UpdateMuteVisual;
+            UpdateMuteVisual(AudioManager.Instance.IsMuted);
+        }
 
         ShowMenu();
+    }
+
+    void OnDestroy()
+    {
+        if (AudioManager.Instance != null) AudioManager.Instance.OnMuteChanged -= UpdateMuteVisual;
+    }
+
+    void ToggleAudioPopover()
+    {
+        if (audioPopover == null) return;
+        bool next = !audioPopover.activeSelf;
+        audioPopover.SetActive(next);
+        if (next) SyncAudioUI();
+    }
+
+    void SyncAudioUI()
+    {
+        var am = AudioManager.Instance;
+        if (am == null) return;
+        if (musicSlider != null) musicSlider.SetValueWithoutNotify(am.MusicVolume);
+        if (sfxSlider != null) sfxSlider.SetValueWithoutNotify(am.SFXVolume);
+        UpdateMuteVisual(am.IsMuted);
+    }
+
+    void UpdateMuteVisual(bool muted)
+    {
+        if (muteIcon != null)
+        {
+            if (muted && soundOffSprite != null) muteIcon.sprite = soundOffSprite;
+            else if (!muted && soundOnSprite != null) muteIcon.sprite = soundOnSprite;
+            muteIcon.color = muted ? new Color(1f, 0.45f, 0.45f, 1f) : Color.white;
+        }
+        if (muteAllLabel != null)
+            muteAllLabel.text = muted ? "ACTIVAR SONIDO" : "SILENCIAR TODO";
     }
 
     public void ShowMenu()
     {
         started = false;
         if (howToPlayPanel != null) howToPlayPanel.SetActive(false);
+        if (audioPopover != null) audioPopover.SetActive(false);
         if (menuRoot != null) menuRoot.SetActive(true);
         if (mgr == null) mgr = QuipuSimulationManager.Instance;
         if (mgr != null) mgr.SetSpeed(GameSpeed.Pause);
         if (AudioManager.Instance != null) AudioManager.Instance.PlayMenuMusic();
+        SyncAudioUI();
         RefreshProfile();
     }
 
