@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeNodeData
   upgradeId: res_quipu_encryption
   title: "Encriptaci\xF3n Quipu"
-  description: "Nudos matem\xE1ticos que ning\xFAn amarillismo descifra."
+  description: "Nudos matem\xE1ticos que ninguna campa\xF1a de desinformaci\xF3n
+    descifra."
   branch: 2
   codePointCost: 25
   devolveRefund: 0

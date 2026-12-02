@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeNodeData
   upgradeId: res_mesh_network
   title: Red Mesh Clandestina
-  description: Antenas caseras que rodean los firewalls del SINI.
+  description: Antenas caseras que rodean los firewalls de Seguridad Corporativa.
   branch: 2
   codePointCost: 20
   devolveRefund: 0

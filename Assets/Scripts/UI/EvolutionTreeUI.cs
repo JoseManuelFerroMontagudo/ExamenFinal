@@ -278,7 +278,7 @@ public class EvolutionTreeUI : MonoBehaviour
         var sb = new System.Text.StringBuilder();
         sb.AppendLine($"<b>COSTE:</b> {u.codePointCost} Puntos de Código");
         sb.AppendLine($"<b>VISIBILIDAD:</b> {Signed(u.visibilityIncrease)}");
-        sb.AppendLine($"<b>ALERTA ECN:</b> x{u.ecnAlertMultiplier:0.0#}" + (u.ecnAlertMultiplier >= 1.5f ? "  <color=#FF6A6A>(ataca Clústeres IA)</color>" : ""));
+        sb.AppendLine($"<b>ALERTA DE CONTENCIÓN:</b> x{u.ecnAlertMultiplier:0.0#}" + (u.ecnAlertMultiplier >= 1.5f ? "  <color=#FF6A6A>(ataca Clústeres IA)</color>" : ""));
         void Add(string n, float v) { if (Mathf.Abs(v) > 0.0001f) sb.AppendLine($"{n}: <color=#9CFF6A>{Signed(v)}</color>"); }
         Add("Contagio digital", u.digitalSpreadBonus);
         Add("Boca a boca", u.wordOfMouthBonus);
@@ -286,7 +286,7 @@ public class EvolutionTreeUI : MonoBehaviour
         Add("Recuperación ecológica", u.ecoRecoveryRateBonus);
         Add("Desmantelamiento infra.", u.infraDismantleRateBonus);
         Add("Bypass de firewall", u.firewallBypassBonus);
-        Add("Resistencia al Bono", u.bonoResistanceBonus);
+        Add("Resistencia al Greenwashing", u.bonoResistanceBonus);
         if (u.biomeAdaptation != BiomeAdaptation.None) sb.AppendLine($"Adaptación al bioma: <color=#9CFF6A>{u.biomeAdaptation}</color>");
         if (u.requiredUpgradeIds.Count > 0)
         {

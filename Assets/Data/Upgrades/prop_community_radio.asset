@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeNodeData
   upgradeId: prop_community_radio
   title: Radios FM Comunitarias
-  description: "La sierra escucha. La SUNAC tambi\xE9n."
+  description: "La sierra escucha. La Auditor\xEDa de Red tambi\xE9n."
   branch: 0
   codePointCost: 12
   devolveRefund: 0

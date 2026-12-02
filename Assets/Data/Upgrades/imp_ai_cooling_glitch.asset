@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeNodeData
   upgradeId: imp_ai_cooling_glitch
   title: "Glitch de Refrigeraci\xF3n IA"
-  description: "Los cl\xFAsteres se sobrecalientan 'sin motivo'. Alarma ECN."
+  description: "Los cl\xFAsteres se sobrecalientan 'sin motivo'. Activa alerta de
+    contenci\xF3n."
   branch: 1
   codePointCost: 60
   devolveRefund: 30

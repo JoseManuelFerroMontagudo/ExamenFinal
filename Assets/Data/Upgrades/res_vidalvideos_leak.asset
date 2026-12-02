@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: res_vidalvideos_leak
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeNodeData
   upgradeId: res_vidalvideos_leak
-  title: "Filtraci\xF3n Vidalvideos 2.0"
-  description: "Los videos del r\xE9gimen se vuelven en su contra. Contra el Bono
-    Progreso."
+  title: Transparencia de Informes Ambientales
+  description: "Expone estudios ocultos de impacto h\xEDdrico y anula campa\xF1as
+    de distracci\xF3n corporativa."
   branch: 2
   codePointCost: 25
   devolveRefund: 0

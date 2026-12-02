@@ -46,7 +46,7 @@ public class RegionHoverTooltip : MonoBehaviour
         {
             status = "";
             if (st.isFirewallActive) status += "<color=#4DB8FF>FIREWALL </color>";
-            if (st.bonoActiveTimer > 0f) status += "<color=#FFB84D>BONO PROGRESO </color>";
+            if (st.bonoActiveTimer > 0f) status += "<color=#FFB84D>GREENWASHING </color>";
             if (st.airportBlockaded) status += "<color=#FF6A6A>PISTA BLOQUEADA</color>";
             if (status.Length == 0) status = "<color=#9CFF6A>QUIPU-0 ACTIVO</color>";
         }

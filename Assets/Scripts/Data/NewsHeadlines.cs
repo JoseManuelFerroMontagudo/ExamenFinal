@@ -46,23 +46,23 @@ public static class NewsHeadlines
             "Cuencas y quebradas de {0} muestran una rápida recuperación biológica",
             "{0}: comunidades celebran el retorno del agua limpia y la vegetación silvestre" } },
         { NewsTrigger.FirewallActivated, new[] {
-            "SINI levanta firewall regional en {0} intentando frenar la difusión",
-            "Red digital de {0} restringida temporalmente por orden del SINI" } },
+            "Seguridad Corporativa levanta firewall regional en {0} intentando frenar la difusión",
+            "Red digital de {0} restringida temporalmente por Auditoría de Red" } },
         { NewsTrigger.BonoLaunched, new[] {
-            "Ministerio lanza Bono Progreso en {0} para contener la movilización local",
-            "Bono Progreso distribuido en {0}; la población prioriza la recuperación del agua" } },
+            "Consorcio Tecno-Industrial lanza Compensación Corporativa en {0} para distraer la atención local",
+            "Campaña de Greenwashing activa en {0}; la población prioriza la recuperación del agua" } },
         { NewsTrigger.BonoResisted, new[] {
-            "Pobladores de {0} rechazan el Bono Progreso: 'Preferimos nuestras lagunas vivas'",
-            "Comunidades de {0} ignoran el bono estatal y protegen los corredores verdes" } },
+            "Pobladores de {0} rechazan la Compensación Corporativa: 'Preferimos nuestras lagunas vivas'",
+            "Comunidades de {0} ignoran la campaña de greenwashing y protegen los corredores verdes" } },
         { NewsTrigger.ECNPhase, new[] {
-            "Keka Fujimura invoca pacto de seguridad con los ECN ante el avance ecológico",
-            "Estados Corporativos del Norte preparan vuelos de contención" } },
+            "La Directiva Extractiva activa el Protocolo de Contención Industrial ante el avance ecológico",
+            "El Consorcio Externo prepara vuelos logísticos de contención" } },
         { NewsTrigger.ECNPlane, new[] {
-            "Vuelos de los ECN se dirigen hacia {0} con equipos de contención",
+            "Vuelos del Consorcio Externo se dirigen hacia {0} con equipos de contención",
             "Aeronaves corporativas intentan aterrizar en {0}" } },
         { NewsTrigger.AirportBlockade, new[] {
-            "Población bloquea pistas aéreas en {0}: los ecosistemas siguen a salvo",
-            "Ciudadanos de {0} impiden el aterrizaje de los ECN en defensa del territorio" } },
+            "Comunidades y redes locales de {0} inhabilitan pistas logísticas de contención",
+            "Habitantes de {0} impiden el aterrizaje del Consorcio Externo en defensa del territorio" } },
         { NewsTrigger.AIClusterAttacked, new[] {
             "Raíces orgánicas y humedad invaden los sistemas de refrigeración del Clúster IA en {0}",
             "Servidores de {0} pierden potencia mientras las lagunas cercanas recuperan su caudal" } },
@@ -87,7 +87,7 @@ public static class NewsHeadlines
         { NewsTrigger.Victory, new[] {
             "Perú 2030: la infraestructura extractiva cae y la naturaleza nacional renace en las 25 regiones" } },
         { NewsTrigger.Defeat, new[] {
-            "Los ECN toman el control del territorio; el proceso de restauración es detenido" } },
+            "El Protocolo de Contención Industrial toma el control del territorio; el proceso de restauración es detenido" } },
     };
 
     // Banco narrativo de 20 eventos (16 ecológicos = 80%, 4 contención = 20%)
@@ -126,14 +126,14 @@ public static class NewsHeadlines
         new NatureEventData("equilibrio_nacional", "Pulso verde en todo el Perú",
             "Las cuencas del Pacífico, los Andes y el Amazonas forman un tejido vivo continuo de restauración."),
 
-        new NatureEventData("cont_firewall", "Primer Firewall Regional del SINI",
-            "El SINI levanta bloqueos digitales en zonas activas. La propagación boca a boca y la Red Mesh siguen funcionando.", true),
-        new NatureEventData("cont_bono", "Lanzamiento de Bonos Progreso",
-            "El Ministerio intenta frenar el despertar ciudadano con bonos temporales. Haz clic en la burbuja azul para neutralizarlos.", true),
-        new NatureEventData("cont_ecn50", "Alerta 50%: Pacto con los ECN",
-            "Keka Fujimura solicita apoyo a los Estados Corporativos del Norte. Vigila las burbujas rojas de vuelos entrantes.", true),
-        new NatureEventData("cont_blockade", "Bloqueo Ciudadano en Aeropuertos",
-            "Con más del 75% de conciencia, la población ocupa las pistas aéreas e impide que aterricen los vuelos de los ECN.", true),
+        new NatureEventData("cont_firewall", "Primer Firewall de Seguridad Corporativa",
+            "Seguridad Corporativa levanta bloqueos digitales en zonas activas. La propagación comunitaria y la Red Mesh siguen funcionando.", true),
+        new NatureEventData("cont_bono", "Campaña de Greenwashing Corporativo",
+            "El Consorcio Tecno-Industrial intenta frenar la conciencia local con compensaciones temporales. Haz clic en la burbuja azul para neutralizarlas.", true),
+        new NatureEventData("cont_ecn50", "Alerta 50%: Protocolo de Contención",
+            "La Directiva Extractiva solicita apoyo al Consorcio Externo. Vigila las burbujas rojas de vuelos logísticos entrantes.", true),
+        new NatureEventData("cont_blockade", "Inhabilitación de Pistas Logísticas",
+            "Con más del 75% de conciencia, las comunidades y redes locales inhabilitan las pistas e impiden que aterricen los vuelos del Consorcio Externo.", true),
     };
 
     public static string Get(NewsTrigger trigger, string regionName = null)

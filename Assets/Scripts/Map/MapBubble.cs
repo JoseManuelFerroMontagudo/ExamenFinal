@@ -171,21 +171,21 @@ public class MapBubble : MonoBehaviour
             case BubbleType.BonoSINI:
                 mgr.AddEcnIntervention(-3f);
                 mgr.CancelBono(regionId);
-                FloatingFeedbackText.Spawn(FeedbackPos, "-3% ECN", new Color(0.4f, 0.85f, 1f));
-                mgr.PostHeadline($"Pobladores de {name} rechazan el Bono Progreso y protegen su cuenca");
+                FloatingFeedbackText.Spawn(FeedbackPos, "-3% CONTENCIÓN", new Color(0.4f, 0.85f, 1f));
+                mgr.PostHeadline($"Comunidades de {name} rechazan el greenwashing y protegen su cuenca");
                 break;
             case BubbleType.ECNPlane:
                 if (st != null && st.awarenessPercent >= 75f)
                 {
                     mgr.TryBlockadeAirport(regionId);
                     mgr.AddEcnIntervention(-4f);
-                    FloatingFeedbackText.Spawn(FeedbackPos, "¡PISTA BLOQUEADA!", new Color(1f, 0.4f, 0.35f));
+                    FloatingFeedbackText.Spawn(FeedbackPos, "¡PISTA INHABILITADA!", new Color(1f, 0.4f, 0.35f));
                 }
                 else
                 {
                     mgr.AddEcnIntervention(-1f);
-                    FloatingFeedbackText.Spawn(FeedbackPos, "-1% ECN", new Color(1f, 0.6f, 0.4f));
-                    mgr.PostHeadline($"{name}: falta apoyo popular para bloquear la pista de aterrizaje");
+                    FloatingFeedbackText.Spawn(FeedbackPos, "-1% CONTENCIÓN", new Color(1f, 0.6f, 0.4f));
+                    mgr.PostHeadline($"{name}: falta conciencia local para inhabilitar la pista logística");
                 }
                 break;
         }
@@ -199,11 +199,11 @@ public class MapBubble : MonoBehaviour
             case BubbleType.BonoSINI:
                 mgr.BrakeAwareness(regionId, 4f);
                 mgr.AddEcnIntervention(1.5f);
-                FloatingFeedbackText.Spawn(FeedbackPos, "+1.5% ECN", new Color(0.9f, 0.4f, 0.4f));
+                FloatingFeedbackText.Spawn(FeedbackPos, "+1.5% CONTENCIÓN", new Color(0.9f, 0.4f, 0.4f));
                 break;
             case BubbleType.ECNPlane:
                 mgr.ResolveEcnLanding(regionId);
-                FloatingFeedbackText.Spawn(FeedbackPos, "¡ECN ATERRIZAN! +5%", new Color(1f, 0.25f, 0.25f));
+                FloatingFeedbackText.Spawn(FeedbackPos, "¡CONSORCIO ATERRIZA! +5%", new Color(1f, 0.25f, 0.25f));
                 break;
         }
         Destroy(gameObject);

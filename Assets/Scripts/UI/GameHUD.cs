@@ -201,7 +201,7 @@ public class GameHUD : MonoBehaviour
         SetFlag(4, st.isFirewallActive);
         bool bono = st.bonoActiveTimer > 0f;
         SetFlag(5, bono);
-        if (bono && bonoText != null) bonoText.text = $"BONO {Mathf.CeilToInt(st.bonoActiveTimer)}d";
+        if (bono && bonoText != null) bonoText.text = $"GREENW. {Mathf.CeilToInt(st.bonoActiveTimer)}d";
     }
 
     void SetFlag(int i, bool on)
@@ -216,7 +216,7 @@ public class GameHUD : MonoBehaviour
         bool alert = mgr.ecnInterventionPercent >= 50f;
         if (ecnLabel != null)
         {
-            ecnLabel.text = alert ? "¡ALERTA! INTERVENCIÓN ECN" : "INTERVENCIÓN ECN";
+            ecnLabel.text = alert ? "¡ALERTA! CONTENCIÓN INDUSTRIAL" : "CONTENCIÓN INDUSTRIAL";
             ecnLabel.color = alert ? Color.Lerp(new Color(1f, 0.25f, 0.2f), Color.white, 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 8f)) : new Color(1f, 0.6f, 0.55f);
         }
         if (ecnPanelImage != null)

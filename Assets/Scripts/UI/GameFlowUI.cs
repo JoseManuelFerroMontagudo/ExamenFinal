@@ -102,7 +102,7 @@ public class GameFlowUI : MonoBehaviour
         int total = mgr.RegionStates.Count;
         return $"Días transcurridos: <b>{mgr.DaysElapsed}</b>\n" +
                $"Regiones recuperadas: <b>{recovered}/{total}</b>\n" +
-               $"Perú recuperado: <b>{mgr.globalRecoveryPercent:0.0}%</b>  ·  ECN: <b>{mgr.ecnInterventionPercent:0.0}%</b>\n" +
+               $"Perú recuperado: <b>{mgr.globalRecoveryPercent:0.0}%</b>  ·  Contención: <b>{mgr.ecnInterventionPercent:0.0}%</b>\n" +
                $"<color=#9CFF6A><b>+{xpGained} XP</b></color>  (Nivel {PlayerProgress.Level} · {PlayerProgress.RankTitle})";
     }
 
@@ -114,11 +114,11 @@ public class GameFlowUI : MonoBehaviour
 
     void HandleMilestone(string regionId, MilestoneType m)
     {
-        if (m == MilestoneType.ECNPhaseStarted) Notify("¡ALERTA 50%: Keka Fujimura solicita intervención de los ECN!");
+        if (m == MilestoneType.ECNPhaseStarted) Notify("¡ALERTA 50%: La Directiva Extractiva activa el Protocolo de Contención Industrial!");
         else if (m == MilestoneType.AirportBlockade)
         {
             var st = mgr.GetRegionState(regionId);
-            Notify("¡BLOQUEO CIUDADANO en aeropuertos!" + (st != null ? $"\n<size=24>{st.data.displayName}</size>" : ""));
+            Notify("¡PISTAS INHABILITADAS por redes locales!" + (st != null ? $"\n<size=24>{st.data.displayName}</size>" : ""));
         }
     }
 
@@ -126,7 +126,7 @@ public class GameFlowUI : MonoBehaviour
     {
         var st = mgr.GetRegionState(regionId);
         string n = st != null ? st.data.displayName : regionId;
-        Notify(blocked ? $"Los ECN no pueden aterrizar en {n}" : $"¡Vuelo ECN rumbo a {n}! Haz clic en la burbuja roja");
+        Notify(blocked ? $"Pistas inhabilitadas en {n}: el Consorcio Externo no aterriza" : $"¡Vuelo de contención rumbo a {n}! Haz clic en la burbuja roja");
     }
 
     void Notify(string msg)

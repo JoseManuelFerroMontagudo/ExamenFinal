@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeNodeData
   upgradeId: prop_message_chains
   title: "Cadenas de Mensajer\xEDa"
-  description: "'Reenv\xEDa a 10 contactos o el Ministerio sabr\xE1 tu nombre.' Funcion\xF3."
+  description: "'Reenv\xEDa a 10 contactos para proteger tu cuenca.' Funcion\xF3."
   branch: 0
   codePointCost: 12
   devolveRefund: 0

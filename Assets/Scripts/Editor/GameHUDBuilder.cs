@@ -389,7 +389,7 @@ public static class GameHUDBuilder
         hlg.childForceExpandWidth = false;
         hlg.childForceExpandHeight = false;
 
-        string[] flagNames = { "MINA", "PETRÓLEO", "IA", "AEROP.", "FIREWALL", "BONO" };
+        string[] flagNames = { "MINA", "PETRÓLEO", "IA", "AEROP.", "FIREWALL", "GREENW." };
         Sprite[] flagIcons = { icons.mineIcon, icons.oilIcon, icons.aiClusterIcon, icons.airportIcon, icons.firewallIcon, icons.bubbleBonoSprite };
         Color[] flagCols = { Gold, new Color(0.95f, 0.72f, 0.45f), new Color(0.86f, 0.66f, 1f), Aqua, new Color(0.45f, 0.82f, 1f), new Color(1f, 0.75f, 0.35f) };
         float[] flagWidths = { 76f, 104f, 58f, 84f, 102f, 96f };
@@ -438,7 +438,7 @@ public static class GameHUDBuilder
         hud.recoveredBar = UIKit.CreateBar(gp, "RecoveredBar", S, S.barFillGreen, 16);
         UIKit.Place((RectTransform)hud.recoveredBar.transform, new Vector2(0, 1), new Vector2(1, 1), new Vector2(14, -50), new Vector2(-14, -24));
 
-        hud.ecnLabel = Txt(gp, "EcnLabel", "INTERVENCIÓN ECN", 13, new Color(1f, 0.62f, 0.58f), TextAnchor.LowerLeft, FontStyle.Bold, new Vector2(0, 1), new Vector2(1, 1), new Vector2(16, -70), new Vector2(-16, -52));
+        hud.ecnLabel = Txt(gp, "EcnLabel", "CONTENCIÓN INDUSTRIAL", 13, new Color(1f, 0.62f, 0.58f), TextAnchor.LowerLeft, FontStyle.Bold, new Vector2(0, 1), new Vector2(1, 1), new Vector2(16, -70), new Vector2(-16, -52));
         hud.ecnBar = UIKit.CreateBar(gp, "EcnBar", S, S.barFillRed, 16);
         UIKit.Place((RectTransform)hud.ecnBar.transform, new Vector2(0, 1), new Vector2(1, 1), new Vector2(14, -98), new Vector2(-14, -72));
     }
@@ -595,7 +595,7 @@ public static class GameHUDBuilder
 
         // Pantallas finales enmarcadas
         MakeEnd(root, "VictoryPanel", "¡PERÚ RESTAURADO!", "Los 25 departamentos han despertado y sus ecosistemas renacen.", Lime, S.popupNatureIcon, S, out flow.victoryPanel, out flow.victoryStats, out flow.victoryAgain);
-        MakeEnd(root, "DefeatPanel", "OPERACIÓN CONTENIDA", "Los Estados Corporativos del Norte tomaron el control antes de completar la restauración.", new Color(1f, 0.36f, 0.36f), S.popupAlertIcon, S, out flow.defeatPanel, out flow.defeatStats, out flow.defeatAgain);
+        MakeEnd(root, "DefeatPanel", "OPERACIÓN CONTENIDA", "El Protocolo de Contención Industrial tomó el control antes de completar la restauración.", new Color(1f, 0.36f, 0.36f), S.popupAlertIcon, S, out flow.defeatPanel, out flow.defeatStats, out flow.defeatAgain);
     }
 
     static void MakeEnd(RectTransform root, string name, string title, string sub, Color col, Sprite icon, UISpriteSet S, out GameObject panel, out Text stats, out Button again)
@@ -816,9 +816,9 @@ public static class GameHUDBuilder
         UIKit.Place(hBodyBox, Vector2.zero, Vector2.one, new Vector2(24, 106), new Vector2(-24, -98));
         var hBody = Txt(hBodyBox, "Body",
             "<color=#9CFF6A><b>1. IMPACTO INICIAL:</b></color> Haz clic sobre cualquier departamento del Perú para germinar el bio-código QUIPU-0.\n\n" +
-            "<color=#66E6FF><b>2. BURBUJAS TÁCTICAS:</b></color> Revienta burbujas en el mapa para recolectar Puntos de Código (+4/+6/+8), desactivar Bonos Progreso (-3% ECN) y frenar vuelos de los ECN.\n\n" +
-            "<color=#FFD86B><b>3. ÁRBOL DE EVOLUCIÓN:</b></color> Invierte tus puntos en <b>Propagación</b>, <b>Impacto Ecológico</b> y <b>Resiliencia</b>. Cuidado: atacar Clústeres IA muy pronto dispara la alerta ECN.\n\n" +
-            "<color=#58F28C><b>4. VICTORIA Y RANGO:</b></color> Lleva las 25 regiones al 100% de restauración antes de que la Intervención ECN alcance el 100% para subir de nivel y guardar tu récord.",
+            "<color=#66E6FF><b>2. BURBUJAS TÁCTICAS:</b></color> Revienta burbujas en el mapa para recolectar Puntos de Código (+4/+6/+8), neutralizar campañas de Greenwashing (-3% Contención) y frenar vuelos logísticos.\n\n" +
+            "<color=#FFD86B><b>3. ÁRBOL DE EVOLUCIÓN:</b></color> Invierte tus puntos en <b>Propagación</b>, <b>Impacto Ecológico</b> y <b>Resiliencia</b>. Cuidado: atacar Clústeres IA muy pronto dispara la alerta de contención.\n\n" +
+            "<color=#58F28C><b>4. VICTORIA Y RANGO:</b></color> Lleva las 25 regiones al 100% de restauración antes de que la Contención Industrial alcance el 100% para subir de nivel y guardar tu récord.",
             20, Color.white, TextAnchor.MiddleLeft, FontStyle.Normal, Vector2.zero, Vector2.one, new Vector2(28, 18), new Vector2(-28, -18));
         hBody.lineSpacing = 1.15f;
 

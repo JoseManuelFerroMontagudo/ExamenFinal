@@ -462,7 +462,7 @@ public class QuipuSimulationManager : MonoBehaviour
             s.awarenessPercent = Mathf.Max(0f, s.awarenessPercent - 8f);
             s.dismantledPercent = Mathf.Max(0f, s.dismantledPercent - 5f);
             OnRegionUpdated?.Invoke(regionId, s);
-            PostHeadline($"¡URGENTE! Los ECN aterrizan en {s.data.displayName} con equipos de estabilización");
+            PostHeadline($"¡URGENTE! El Consorcio Externo aterriza en {s.data.displayName} con equipos de contención");
         }
         AddEcnIntervention(5f);
     }

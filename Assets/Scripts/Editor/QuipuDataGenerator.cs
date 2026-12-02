@@ -116,11 +116,11 @@ public static class QuipuDataGenerator
 
         // Propagación (columna x=0)
         U("prop_viral_videos", "Videos Virales Cortos", "Fragmentos de código en clips de 15 segundos que nadie puede dejar de ver.", P, 8, 0, 0.25f, 0, 0, 0, 0, 0.05f, 1f, 0, 0, N, "", 0, 0);
-        U("prop_message_chains", "Cadenas de Mensajería", "'Reenvía a 10 contactos o el Ministerio sabrá tu nombre.' Funcionó.", P, 12, 0, 0.2f, 0, 0, 0, 0, 0.05f, 1f, 0, 0, N, "prop_viral_videos", 0, 1);
+        U("prop_message_chains", "Cadenas de Mensajería", "'Reenvía a 10 contactos para proteger tu cuenca.' Funcionó.", P, 12, 0, 0.2f, 0, 0, 0, 0, 0.05f, 1f, 0, 0, N, "prop_viral_videos", 0, 1);
         U("prop_ai_server_injection", "Inyección en Servidores IA", "Usa los propios Mega-Clústeres para replicar a QUIPU-0. Muy visible.", P, 40, 0, 0.45f, 0, 0, 0, 0, 0.12f, 1.3f, 0.1f, 0, N, "prop_message_chains", 0, 2);
         U("prop_market_wom", "Boca a Boca en Mercados", "Casera a casera, el mensaje cruza cualquier firewall.", P, 8, 0, 0, 0.3f, 0, 0, 0, 0.02f, 1f, 0.1f, 0, N, "", 1, 0);
         U("prop_interprovincial_buses", "Buses Interprovinciales", "Cada pasajero es un portador. Cada paradero, un nodo.", P, 15, 0, 0, 0.25f, 0, 0, 0, 0.03f, 1f, 0, 0, N, "prop_market_wom", 1, 1);
-        U("prop_community_radio", "Radios FM Comunitarias", "La sierra escucha. La SUNAC también.", P, 12, 0, 0.05f, 0.2f, 0, 0, 0, 0.04f, 1f, 0, 0, N, "prop_market_wom", 1, 2);
+        U("prop_community_radio", "Radios FM Comunitarias", "La sierra escucha. La Auditoría de Red también.", P, 12, 0, 0.05f, 0.2f, 0, 0, 0, 0.04f, 1f, 0, 0, N, "prop_market_wom", 1, 2);
         U("prop_river_spores", "Esporas en Cuencas Hidrográficas", "Las esporas viajan río abajo hasta la selva baja.", P, 20, 0, 0, 0, 0.45f, 0.05f, 0, 0.02f, 1f, 0, 0, N, "prop_interprovincial_buses", 1, 3);
 
         // Impacto (columna x=2) - todos canMutatePassively + devolve
@@ -129,13 +129,13 @@ public static class QuipuDataGenerator
         U("imp_accelerated_reforestation", "Reforestación Acelerada", "Semillas tecno-orgánicas brotan en días.", I, 35, 17, 0, 0, 0, 0.40f, 0, 0.03f, 1f, 0, 0, N, "imp_soil_bioremediation", 3, 1);
         U("imp_smart_rust", "Óxido Inteligente (Excavadoras)", "El óxido elige qué pieza corroer primero.", I, 30, 15, 0, 0, 0, 0, 0.30f, 0.05f, 1f, 0, 0, N, "", 2, 1);
         U("imp_halt_shafts_wells", "Paro de Socavones y Pozos", "Los pozos petroleros y socavones se detienen en silencio.", I, 40, 20, 0, 0, 0, 0.10f, 0.35f, 0.08f, 1.2f, 0, 0, N, "imp_smart_rust", 2, 2);
-        U("imp_ai_cooling_glitch", "Glitch de Refrigeración IA", "Los clústeres se sobrecalientan 'sin motivo'. Alarma ECN.", I, 60, 30, 0, 0, 0, 0, 0.30f, 0.15f, 2.0f, 0, 0, N, "imp_halt_shafts_wells", 2, 3);
-        U("imp_ai_cluster_shortcircuit", "Cortocircuito Total de Clústeres IA", "Apaga los Mega-Clústeres. Los ECN no lo perdonarán.", I, 100, 50, 0, 0, 0, 0.10f, 0.60f, 0.30f, 3.0f, 0, 0, N, "imp_ai_cooling_glitch", 2, 4);
+        U("imp_ai_cooling_glitch", "Glitch de Refrigeración IA", "Los clústeres se sobrecalientan 'sin motivo'. Activa alerta de contención.", I, 60, 30, 0, 0, 0, 0, 0.30f, 0.15f, 2.0f, 0, 0, N, "imp_halt_shafts_wells", 2, 3);
+        U("imp_ai_cluster_shortcircuit", "Cortocircuito Total de Clústeres IA", "Apaga los Mega-Clústeres. El Consorcio Externo responderá de inmediato.", I, 100, 50, 0, 0, 0, 0.10f, 0.60f, 0.30f, 3.0f, 0, 0, N, "imp_ai_cooling_glitch", 2, 4);
 
         // Resiliencia (columna x=4)
-        U("res_mesh_network", "Red Mesh Clandestina", "Antenas caseras que rodean los firewalls del SINI.", E, 20, 0, 0, 0, 0, 0, 0, 0.02f, 1f, 0.40f, 0, N, "prop_market_wom", 4, 0);
-        U("res_quipu_encryption", "Encriptación Quipu", "Nudos matemáticos que ningún amarillismo descifra.", E, 25, 0, 0, 0, 0, 0, 0, -0.10f, 1f, 0.30f, 0, N, "res_mesh_network", 4, 1);
-        U("res_vidalvideos_leak", "Filtración Vidalvideos 2.0", "Los videos del régimen se vuelven en su contra. Contra el Bono Progreso.", E, 25, 0, 0, 0, 0, 0, 0, 0.03f, 1f, 0, 0.40f, N, "prop_viral_videos", 5, 0);
+        U("res_mesh_network", "Red Mesh Clandestina", "Antenas caseras que rodean los firewalls de Seguridad Corporativa.", E, 20, 0, 0, 0, 0, 0, 0, 0.02f, 1f, 0.40f, 0, N, "prop_market_wom", 4, 0);
+        U("res_quipu_encryption", "Encriptación Quipu", "Nudos matemáticos que ninguna campaña de desinformación descifra.", E, 25, 0, 0, 0, 0, 0, 0, -0.10f, 1f, 0.30f, 0, N, "res_mesh_network", 4, 1);
+        U("res_vidalvideos_leak", "Transparencia de Informes Ambientales", "Expone estudios ocultos de impacto hídrico y anula campañas de distracción corporativa.", E, 25, 0, 0, 0, 0, 0, 0, 0.03f, 1f, 0, 0.40f, N, "prop_viral_videos", 5, 0);
         U("res_ai_tariff_exposer", "Expositor de Tarifas IA / Alza del Dólar", "Muestra cuánto cobra la suscripción de agua. Indigna y blinda.", E, 35, 0, 0.10f, 0, 0, 0, 0, 0.05f, 1f, 0, 0.30f, N, "res_vidalvideos_leak", 5, 1);
         U("res_highland_strain", "Cepa Altoandina", "Se adapta al frío y la altura de la sierra.", E, 30, 0, 0, 0, 0, 0, 0, 0, 1f, 0, 0, BiomeAdaptation.Sierra, "prop_market_wom", 6, 0);
         U("res_amazon_strain", "Cepa Amazónica", "Prospera en humedad y selva.", E, 30, 0, 0, 0, 0, 0, 0, 0, 1f, 0, 0, BiomeAdaptation.Selva, "prop_market_wom", 6, 1);

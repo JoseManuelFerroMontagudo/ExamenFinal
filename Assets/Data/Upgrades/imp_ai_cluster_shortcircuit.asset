@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeNodeData
   upgradeId: imp_ai_cluster_shortcircuit
   title: "Cortocircuito Total de Cl\xFAsteres IA"
-  description: "Apaga los Mega-Cl\xFAsteres. Los ECN no lo perdonar\xE1n."
+  description: "Apaga los Mega-Cl\xFAsteres. El Consorcio Externo responder\xE1 de
+    inmediato."
   branch: 1
   codePointCost: 100
   devolveRefund: 50
