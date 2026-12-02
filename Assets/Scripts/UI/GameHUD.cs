@@ -14,6 +14,10 @@ public class GameHUD : MonoBehaviour
     public Text dateText;
     public Button[] speedButtons = new Button[4];
     public Image[] speedBackings = new Image[4];
+    public Button muteButton;
+    public Image muteIcon;
+    public Sprite soundOnSprite;
+    public Sprite soundOffSprite;
 
     [Header("Barra inferior - Evolución")]
     public Button evolveButton;
@@ -62,6 +66,12 @@ public class GameHUD : MonoBehaviour
             speedButtons[i].onClick.AddListener(() => { if (mgr != null && (tree == null || !tree.IsOpen)) mgr.SetSpeed((GameSpeed)s); });
         }
         if (evolveButton != null) evolveButton.onClick.AddListener(() => { if (tree != null) tree.Open(); });
+        if (muteButton != null) muteButton.onClick.AddListener(() => { if (AudioManager.Instance != null) AudioManager.Instance.ToggleMute(); });
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.OnMuteChanged += UpdateMuteVisual;
+            UpdateMuteVisual(AudioManager.Instance.IsMuted);
+        }
 
         RegionView.OnRegionSelected += HandleSelected;
         if (mgr != null)
@@ -75,10 +85,21 @@ public class GameHUD : MonoBehaviour
     void OnDestroy()
     {
         RegionView.OnRegionSelected -= HandleSelected;
+        if (AudioManager.Instance != null) AudioManager.Instance.OnMuteChanged -= UpdateMuteVisual;
         if (mgr != null)
         {
             mgr.OnNewsHeadline -= EnqueueNews;
             mgr.OnRegionFirstReached -= HandleFirstReached;
+        }
+    }
+
+    void UpdateMuteVisual(bool muted)
+    {
+        if (muteIcon != null)
+        {
+            if (muted && soundOffSprite != null) muteIcon.sprite = soundOffSprite;
+            else if (!muted && soundOnSprite != null) muteIcon.sprite = soundOnSprite;
+            muteIcon.color = muted ? new Color(1f, 0.45f, 0.45f, 1f) : Color.white;
         }
     }
 

@@ -238,6 +238,7 @@ public static class GameHUDBuilder
         }
 
         EnsureEventSystem();
+        AudioSetupTool.WireAllButtons();
         EditorUtility.SetDirty(cgo);
 
         var scene = SceneManager.GetActiveScene();
@@ -268,9 +269,9 @@ public static class GameHUDBuilder
         UIKit.Place(accent, Vector2.zero, new Vector2(1, 0), Vector2.zero, new Vector2(0, 2.5f));
         UIKit.AddImage(accent, null, Emerald);
 
-        // Cápsula izquierda: News Ticker (se adapta al ancho dejando 576px libres a la derecha)
+        // Cápsula izquierda: News Ticker (se adapta al ancho dejando 630px libres a la derecha)
         var tick = Panel(top, "NewsTicker", S, SurfaceInset, false, false);
-        UIKit.Place(tick, Vector2.zero, Vector2.one, new Vector2(14, 9), new Vector2(-586, -9));
+        UIKit.Place(tick, Vector2.zero, Vector2.one, new Vector2(14, 9), new Vector2(-640, -9));
 
         var tag = UIKit.NewRect("Tag", tick);
         UIKit.Place(tag, Vector2.zero, new Vector2(0, 1), new Vector2(5, 5), new Vector2(148, -5));
@@ -286,9 +287,9 @@ public static class GameHUDBuilder
         nt.horizontalOverflow = HorizontalWrapMode.Overflow;
         hud.newsText = nt; hud.newsViewport = vp;
 
-        // Dock derecho unificado: Fecha + Grupo de Velocidad + Divisor + Opciones
+        // Dock derecho unificado: Fecha + Grupo de Velocidad + Divisor + Opciones + Silencio
         var dock = Panel(top, "ControlDock", S, SurfaceInset, false, false);
-        UIKit.PlaceFixed(dock, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-14, 0), new Vector2(558, 50));
+        UIKit.PlaceFixed(dock, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-14, 0), new Vector2(612, 50));
 
         var timeIcon = Single(Prinbles + "/Counter/Icon/Time@2x.png");
         var tir = UIKit.NewRect("ClockIcon", dock);
@@ -324,6 +325,16 @@ public static class GameHUDBuilder
 
         var gearBtn = SquareIconButton(dock, "GearButton", S.btnGear, null, S, new Color(0.22f, 0.44f, 0.32f, 1f), out _);
         UIKit.PlaceFixed((RectTransform)gearBtn.transform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(500, 0), new Vector2(48, 42));
+
+        var onSp = Single(Prinbles + "/Icon/SoundOn@2x.png");
+        var offSp = Single(Prinbles + "/Icon/SoundOff@2x.png");
+        var muteBtn = SquareIconButton(dock, "MuteButton", onSp, null, S, new Color(0.22f, 0.44f, 0.32f, 1f), out _);
+        UIKit.PlaceFixed((RectTransform)muteBtn.transform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(554, 0), new Vector2(48, 42));
+        hud.muteButton = muteBtn;
+        hud.muteIcon = muteBtn.transform.Find("Icon")?.GetComponent<Image>();
+        hud.soundOnSprite = onSp;
+        hud.soundOffSprite = offSp;
+
         return gearBtn;
     }
 

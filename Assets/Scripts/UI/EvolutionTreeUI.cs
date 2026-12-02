@@ -320,13 +320,24 @@ public class EvolutionTreeUI : MonoBehaviour
             if (AudioManager.Instance != null) AudioManager.Instance.PlayUpgradeBuy();
             RefreshAll();
         }
+        else if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayError();
+        }
     }
 
     void OnDevolve()
     {
         if (selectedId == null) return;
         if (!mgr.DevolveUpgrade(selectedId))
+        {
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayError();
             detailStats.text += "\n<color=#FF8C8C>No se puede reprimir: otra mejora depende de ésta.</color>";
+        }
+        else if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayUpgradeDevolve();
+        }
         RefreshAll();
     }
 }

@@ -140,9 +140,14 @@ public class MapBubble : MonoBehaviour
         popping = true;
         popTimer = 0f;
         if (col != null) col.enabled = false;
-        if (AudioManager.Instance != null) AudioManager.Instance.PlayBubblePop();
-
         var st = mgr.GetRegionState(regionId);
+        if (AudioManager.Instance != null)
+        {
+            if (type == BubbleType.ECNPlane && st != null && st.awarenessPercent >= 75f)
+                AudioManager.Instance.PlayECNBlocked();
+            else
+                AudioManager.Instance.PlayBubble(type);
+        }
         string name = st != null ? st.data.displayName : regionId;
 
         switch (type)

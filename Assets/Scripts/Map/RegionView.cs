@@ -84,6 +84,7 @@ public class RegionView : MonoBehaviour
 
     public void SetHover(bool value)
     {
+        if (value && !hovered && AudioManager.Instance != null) AudioManager.Instance.PlayHover();
         hovered = value;
         if (value) Hovered = this;
         else if (Hovered == this) Hovered = null;
@@ -96,11 +97,13 @@ public class RegionView : MonoBehaviour
 
         if (mgr.State == GameState.WaitingForMeteorDrop)
         {
-            mgr.DropMeteorOnRegion(regionId);
+            if (mgr.DropMeteorOnRegion(regionId) && AudioManager.Instance != null)
+                AudioManager.Instance.PlayMeteorDrop();
         }
         else if (mgr.State == GameState.Playing)
         {
             Selected = this;
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayRegionSelect();
             OnRegionSelected?.Invoke(data);
         }
     }

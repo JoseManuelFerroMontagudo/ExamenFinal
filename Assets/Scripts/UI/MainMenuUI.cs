@@ -28,12 +28,10 @@ public class MainMenuUI : MonoBehaviour
         if (playButton != null) playButton.onClick.AddListener(OnPlay);
         if (howToPlayButton != null) howToPlayButton.onClick.AddListener(() =>
         {
-            if (AudioManager.Instance != null) AudioManager.Instance.PlayButtonClick();
             if (howToPlayPanel != null) howToPlayPanel.SetActive(true);
         });
         if (closeHowToPlayButton != null) closeHowToPlayButton.onClick.AddListener(() =>
         {
-            if (AudioManager.Instance != null) AudioManager.Instance.PlayButtonClick();
             if (howToPlayPanel != null) howToPlayPanel.SetActive(false);
         });
         if (quitButton != null) quitButton.onClick.AddListener(OnQuit);
@@ -84,11 +82,7 @@ public class MainMenuUI : MonoBehaviour
     public void OnPlay()
     {
         started = true;
-        if (AudioManager.Instance != null)
-        {
-            AudioManager.Instance.PlayButtonClick();
-            AudioManager.Instance.PlayGameplayMusic();
-        }
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayGameplayMusic();
         if (howToPlayPanel != null) howToPlayPanel.SetActive(false);
         if (menuRoot != null) menuRoot.SetActive(false);
         if (mgr == null) mgr = QuipuSimulationManager.Instance;
@@ -97,7 +91,6 @@ public class MainMenuUI : MonoBehaviour
 
     void OnQuit()
     {
-        if (AudioManager.Instance != null) AudioManager.Instance.PlayButtonClick();
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
 #else
