@@ -20,8 +20,8 @@ MonoBehaviour:
   circleBacking: {fileID: 21300000, guid: cd56c328e93c9f7eb9048c22f2d7d646, type: 3}
   btnPause: {fileID: 21300000, guid: 1c2c68c60cc146732b9f495239a47f5e, type: 3}
   btnPlay: {fileID: 21300000, guid: 62c0d3fbd1588a8a390a37a2cd4df857, type: 3}
-  btnFast: {fileID: 21300000, guid: 4640167d84516e634bd7e11e53d05787, type: 3}
-  btnFaster: {fileID: 21300000, guid: 5e15195c213b34176a5231f9a2b010e2, type: 3}
+  btnFast: {fileID: 21300000, guid: 515ed0a2da50b49b1a94665ec7e71029, type: 3}
+  btnFaster: {fileID: 21300000, guid: 4640167d84516e634bd7e11e53d05787, type: 3}
   btnGear: {fileID: 21300000, guid: f2a136668af0812e595b5450b8a282e0, type: 3}
   btnRestart: {fileID: 21300000, guid: 77ab482275358eec1a70a297ca518027, type: 3}
   hexLocked: {fileID: 2618755156856821856, guid: 488b79313834f8fa1a82956740643835, type: 3}
@@ -32,7 +32,7 @@ MonoBehaviour:
   hexBig: {fileID: 3287670973617453539, guid: 488b79313834f8fa1a82956740643835, type: 3}
   hexAlert: {fileID: 1352630004437664484, guid: 488b79313834f8fa1a82956740643835, type: 3}
   windowPanel: {fileID: 21300000, guid: 002a3bcb649d8bb6794e45f72b69c7e5, type: 3}
-  windowHeader: {fileID: 21300000, guid: fd36353d2fc8fb3a481679d7bdcefed4, type: 3}
+  windowHeader: {fileID: 21300000, guid: fdc9eff7f880122d0883f8a0526fcf0b, type: 3}
   windowButton: {fileID: 21300000, guid: 002a3bcb649d8bb6794e45f72b69c7e5, type: 3}
   windowButtonPressed: {fileID: 21300000, guid: fdc9eff7f880122d0883f8a0526fcf0b, type: 3}
   treeBackground: {fileID: 21300000, guid: b1a05e7910296f21399c9f9a6d9190cf, type: 3}

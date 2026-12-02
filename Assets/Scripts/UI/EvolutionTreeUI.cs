@@ -97,9 +97,12 @@ public class EvolutionTreeUI : MonoBehaviour
     {
         branch = b;
         selectedId = null;
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayButtonClick();
         for (int i = 0; i < tabButtons.Length; i++)
             if (tabButtons[i] != null)
-                tabButtons[i].GetComponent<Image>().color = i == (int)b ? new Color(0.6f, 1f, 0.5f) : new Color(0.55f, 0.6f, 0.65f);
+                tabButtons[i].GetComponent<Image>().color = i == (int)b
+                    ? new Color(0.28f, 0.88f, 0.48f, 1f)
+                    : new Color(0.14f, 0.26f, 0.19f, 0.92f);
         Rebuild();
     }
 

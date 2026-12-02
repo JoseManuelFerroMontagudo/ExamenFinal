@@ -135,14 +135,16 @@ public class GameHUD : MonoBehaviour
         {
             if (speedBackings[i] == null) continue;
             bool on = (int)mgr.Speed == i;
-            speedBackings[i].color = on ? new Color(0.55f, 1f, 0.35f, 1f) : new Color(0.75f, 0.82f, 0.9f, 0.9f);
+            speedBackings[i].color = on
+                ? (i == 0 ? new Color(0.95f, 0.68f, 0.22f, 1f) : new Color(0.32f, 0.95f, 0.52f, 1f))
+                : new Color(0.16f, 0.30f, 0.22f, 0.95f);
         }
     }
 
     void UpdateEvolveButton()
     {
         if (codePointsText != null)
-            codePointsText.text = $"<size=15>PUNTOS DE CÓDIGO</size>\n<size=28><b>{mgr.codePoints}</b></size>";
+            codePointsText.text = $"<color=#A8E6CF><size=13>CÓDIGO DISPONIBLE</size></color>\n<size=26><b>{mgr.codePoints} PC</b></size>";
         bool can = mgr.HasAffordableUpgrade();
         if (badge != null)
         {
@@ -167,7 +169,7 @@ public class GameHUD : MonoBehaviour
         var d = st.data;
         if (regionNameText != null) regionNameText.text = d.displayName.ToUpperInvariant();
         if (regionBiomeText != null)
-            regionBiomeText.text = $"{d.biome.ToString().ToUpperInvariant()}  ·  {d.population:N0} hab.  ·  CONECT. {(int)(d.digitalConnectivity * 100)}%";
+            regionBiomeText.text = $"{d.biome.ToString().ToUpperInvariant()}  ·  {(d.population / 1000000f):0.0}M hab  ·  Red {(int)(d.digitalConnectivity * 100)}%";
         if (awarenessBar != null) awarenessBar.Set(st.awarenessPercent);
         if (infraBar != null) infraBar.Set(st.dismantledPercent);
 
@@ -178,7 +180,7 @@ public class GameHUD : MonoBehaviour
         SetFlag(4, st.isFirewallActive);
         bool bono = st.bonoActiveTimer > 0f;
         SetFlag(5, bono);
-        if (bono && bonoText != null) bonoText.text = $"BONO PROGRESO {Mathf.CeilToInt(st.bonoActiveTimer)}d";
+        if (bono && bonoText != null) bonoText.text = $"BONO {Mathf.CeilToInt(st.bonoActiveTimer)}d";
     }
 
     void SetFlag(int i, bool on)

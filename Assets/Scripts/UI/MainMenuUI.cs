@@ -62,12 +62,13 @@ public class MainMenuUI : MonoBehaviour
             xpBar.SetImmediate(PlayerProgress.LevelProgressPercent);
         if (recordsText != null)
         {
-            string fastest = PlayerProgress.FastestVictoryDays > 0 ? $"{PlayerProgress.FastestVictoryDays} días" : "—";
+            string fastest = PlayerProgress.FastestVictoryDays > 0 ? $"{PlayerProgress.FastestVictoryDays} días" : "Sin récord aún";
+            recordsText.lineSpacing = 1.35f;
             recordsText.text =
-                $"Mejor recuperación: <b>{PlayerProgress.BestRecoveryPercent:0.0}%</b>\n" +
-                $"Máx. regiones recuperadas: <b>{PlayerProgress.BestRegionsRecovered}/25</b>\n" +
-                $"Victorias / Partidas: <b>{PlayerProgress.Victories} / {PlayerProgress.GamesPlayed}</b>\n" +
-                $"Victoria más rápida: <b>{fastest}</b>";
+                $"<color=#A8E6CF>◆ Mejor recuperación nacional:</color>  <b>{PlayerProgress.BestRecoveryPercent:0.0}%</b>\n" +
+                $"<color=#A8E6CF>◆ Departamentos restaurados:</color>  <b>{PlayerProgress.BestRegionsRecovered} / 25</b>\n" +
+                $"<color=#A8E6CF>◆ Victorias completadas:</color>  <b>{PlayerProgress.Victories}</b> <size=17>(de {PlayerProgress.GamesPlayed})</size>\n" +
+                $"<color=#FFD86B>★ Récord de velocidad:</color>  <b>{fastest}</b>";
         }
     }
 
